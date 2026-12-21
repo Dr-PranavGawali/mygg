@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>D.Tech AI Coach — TECH POINT (IT / ERP Training)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A2540',
+              mid: '#12365E',
+              light: '#1E4E82'
+            },
+            skycyan: {
+              DEFAULT: '#0099DB',
+              bright: '#28B8F0',
+              soft: '#E3F4FD'
+            },
+            ice: {
+              DEFAULT: '#EDF6FD',
+              border: '#D9ECFA',
+              card: '#F7FBFF'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(40, 184, 240, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 92% 10%, rgba(0, 153, 219, 0.10) 0%, transparent 40%),
+        linear-gradient(180deg, #EDF6FD 0%, #FFFFFF 52%, #EDF6FD 100%);
+      color: #0A2540;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Glass & Card Styling */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #D9ECFA;
+      box-shadow: 0 10px 30px rgba(10, 37, 64, 0.06), 0 1px 2px rgba(10, 37, 64, 0.04);
+    }
+
+    .btn-brand {
+      background: linear-gradient(135deg, #28B8F0 0%, #0099DB 48%, #0A2540 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 153, 219, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-brand:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 26px rgba(0, 153, 219, 0.34);
+    }
+    .btn-brand:active {
+      transform: scale(0.98);
+    }
+
+    /* Photorealistic Human Presence Motion */
+    @keyframes humanBreathe {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.022) translateY(-3px); }
+    }
+    .coach-portrait-breathe {
+      animation: humanBreathe 6.5s ease-in-out infinite;
+    }
+
+    /* Speaking Video Frame Glow */
+    @keyframes speakingFrameGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 3px rgba(40, 184, 240, 0.65), 0 14px 36px rgba(0, 153, 219, 0.28);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(0, 153, 219, 0.45), 0 18px 44px rgba(0, 153, 219, 0.42);
+      }
+    }
+    .coach-stage-speaking {
+      animation: speakingFrameGlow 1.3s ease-in-out infinite;
+      border-color: #28B8F0 !important;
+    }
+
+    @keyframes listeningFrameGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55), 0 12px 30px rgba(16, 185, 129, 0.20);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.30), 0 14px 36px rgba(16, 185, 129, 0.32);
+      }
+    }
+    .coach-stage-listening {
+      animation: listeningFrameGlow 1.5s ease-in-out infinite;
+      border-color: #10B981 !important;
+    }
+
+    /* Voice-Wave Concentric Halo (ZERO Microphone Icons) */
+    @keyframes waveHalo {
+      0% { transform: scale(0.92); opacity: 0.78; }
+      70% { transform: scale(1.32); opacity: 0.14; }
+      100% { transform: scale(1.44); opacity: 0; }
+    }
+    .wave-halo-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 2.5px solid #28B8F0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .orb-listening .wave-halo-ring:nth-child(1) { animation: waveHalo 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .orb-listening .wave-halo-ring:nth-child(2) { animation: waveHalo 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.52s; }
+    .orb-listening .wave-halo-ring:nth-child(3) { animation: waveHalo 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite 1.04s; }
+
+    /* Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 6px; opacity: 0.6; }
+      50% { height: 22px; opacity: 1; }
+    }
+    .eq-bar {
+      width: 3.5px;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 100%);
+      transition: height 0.16s ease;
+    }
+    .eq-bar-cyan {
+      width: 3.5px;
+      height: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #28B8F0 0%, #0A2540 100%);
+      transition: height 0.16s ease;
+    }
+    .eq-active .eq-bar:nth-child(1), .eq-active .eq-bar-cyan:nth-child(1) { animation: eqPulse 0.68s ease-in-out infinite 0.04s; }
+    .eq-active .eq-bar:nth-child(2), .eq-active .eq-bar-cyan:nth-child(2) { animation: eqPulse 0.54s ease-in-out infinite 0.14s; }
+    .eq-active .eq-bar:nth-child(3), .eq-active .eq-bar-cyan:nth-child(3) { animation: eqPulse 0.78s ease-in-out infinite 0.08s; }
+    .eq-active .eq-bar:nth-child(4), .eq-active .eq-bar-cyan:nth-child(4) { animation: eqPulse 0.60s ease-in-out infinite 0.22s; }
+    .eq-active .eq-bar:nth-child(5), .eq-active .eq-bar-cyan:nth-child(5) { animation: eqPulse 0.72s ease-in-out infinite 0.11s; }
+    .eq-active .eq-bar:nth-child(6), .eq-active .eq-bar-cyan:nth-child(6) { animation: eqPulse 0.58s ease-in-out infinite 0.18s; }
+
+    /* Smooth View & Modal transitions */
+    .fade-up {
+      animation: fadeUp 0.24s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Crossfade speaking frame */
+    .coach-frame-img {
+      transition: opacity 0.16s ease-in-out, transform 0.25s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #EDF6FD; }
+    ::-webkit-scrollbar-thumb { background: #93C5FD; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0099DB; }
+  </style>
+</head>
+<body class="antialiased selection:bg-skycyan/25 selection:text-navy">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-4 right-4 z-[80] hidden max-w-xs rounded-2xl border border-ice-border bg-white/95 px-4 py-3 text-xs sm:text-sm font-semibold text-navy shadow-xl backdrop-blur-md"></div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- ================================================================= -->
+    <!-- HEADER (Visible in Studio / Progress / Mistakes / Score Card)     -->
+    <!-- ================================================================= -->
+    <header id="app-header" class="hidden sticky top-0 z-40 border-b border-ice-border bg-white/94 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="header-logo-slot" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0"></div>
+          <div class="leading-tight min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-navy truncate">TECH POINT</span>
+              <span class="hidden sm:inline-flex items-center rounded-full bg-ice px-2 py-0.5 text-[10px] font-bold text-skycyan border border-ice-border">D.Tech AI Coach</span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 truncate">IT / ERP Training • Live Coach</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1 bg-ice p-1 rounded-2xl border border-ice-border">
+          <button data-nav="studio" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Live Studio</button>
+          <button data-nav="mistakes" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition">My Mistakes <span id="nav-mistake-badge" class="ml-1 inline-flex items-center justify-center rounded-full bg-rose-100 text-rose-700 px-1.5 text-[10px] font-extrabold">0</span></button>
+          <button data-nav="progress" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Progress</button>
+          <button data-nav="scorecard" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Score Card</button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="hdr-sound-btn" class="px-2.5 py-1.5 rounded-xl border border-skycyan/40 bg-ice hover:bg-sky-100 text-[11px] font-bold text-navy-mid transition flex items-center gap-1.5">
+            <span id="hdr-sound-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="hdr-sound-label" class="hidden sm:inline">Sound: ON</span>
+          </button>
+          <button id="hdr-test-voice-btn" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border border-ice-border bg-white hover:bg-ice text-[11px] font-bold text-navy transition">
+            Test Voice
+          </button>
+          <button id="hdr-photos-btn" class="px-2.5 py-1.5 rounded-xl border border-ice-border bg-white hover:bg-ice text-[11px] font-bold text-navy transition">
+            Photos
+          </button>
+          <button id="hdr-settings-btn" class="px-2.5 py-1.5 rounded-xl border border-ice-border bg-navy text-white hover:bg-navy-mid text-[11px] font-bold transition">
+            Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Navigation Bar -->
+      <div class="lg:hidden flex items-center justify-around border-t border-ice-border bg-white/95 px-2 py-1.5 gap-1">
+        <button data-nav="studio" class="nav-tab-m flex-1 py-1.5 rounded-xl text-[11px] font-bold transition">Live Studio</button>
+        <button data-nav="mistakes" class="nav-tab-m flex-1 py-1.5 rounded-xl text-[11px] font-bold transition">Mistakes (<span id="nav-mistake-badge-m">0</span>)</button>
+        <button data-nav="progress" class="nav-tab-m flex-1 py-1.5 rounded-xl text-[11px] font-bold transition">Progress</button>
+        <button data-nav="scorecard" class="nav-tab-m flex-1 py-1.5 rounded-xl text-[11px] font-bold transition">Score Card</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- ================================================================= -->
+      <!-- VIEW 1: WELCOME & ZERO-LOGIN ENTRY                                -->
+      <!-- ================================================================= -->
+      <section id="view-welcome" class="fade-up max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 flex items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
+
+          <!-- Left: Branding & Entry Card -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 rounded-full border border-ice-border bg-white px-3.5 py-1.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-skycyan animate-pulse"></span>
+              <span class="text-[11px] font-bold text-navy-mid">D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali</span>
+            </div>
+
+            <!-- Inline SVG Emblem + TECH POINT Wordmark -->
+            <div id="welcome-logo-slot"></div>
+
+            <div class="space-y-2">
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy leading-[1.14]">
+                Talk With a <span class="text-transparent bg-clip-text bg-gradient-to-r from-skycyan to-navy-mid">Real Human-Style</span> AI Coach
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                Practice simple Indian English in a friendly two-way video call with Coach Aryan or Coach Meera. No hard words, no pressure — get warm guidance and Marathi/Hinglish help anytime.
+              </p>
+            </div>
+
+            <!-- Entry Form Card -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4 max-w-lg">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-extrabold text-navy">Join Practice Room</h2>
+                  <p class="text-xs text-slate-500">Zero login required — saved directly on your device.</p>
+                </div>
+                <span class="rounded-full bg-skycyan-soft px-2.5 py-1 text-[10px] font-extrabold text-skycyan border border-skycyan/25">FREE</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="entry-name" class="block text-[11px] font-bold text-navy uppercase tracking-wider">Your Name</label>
+                  <input id="entry-name" type="text" placeholder="e.g., Rahul Patil" class="w-full rounded-xl border border-ice-border bg-ice/70 px-3.5 py-2.5 text-sm font-medium text-navy placeholder:text-slate-400 focus:border-skycyan focus:bg-white focus:outline-none focus:ring-2 focus:ring-skycyan/20 transition" />
+                </div>
+                <div class="space-y-1">
+                  <label for="entry-batch" class="block text-[11px] font-bold text-navy uppercase tracking-wider">Your Batch</label>
+                  <input id="entry-batch" type="text" value="Batch 2026-A" placeholder="e.g., Batch 2026-A" class="w-full rounded-xl border border-ice-border bg-ice/70 px-3.5 py-2.5 text-sm font-medium text-navy placeholder:text-slate-400 focus:border-skycyan focus:bg-white focus:outline-none focus:ring-2 focus:ring-skycyan/20 transition" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="entry-coach" class="block text-[11px] font-bold text-navy uppercase tracking-wider">Choose Coach</label>
+                  <select id="entry-coach" class="w-full rounded-xl border border-ice-border bg-ice/70 px-3 py-2.5 text-xs font-bold text-navy focus:border-skycyan focus:bg-white focus:outline-none">
+                    <option value="aryan">Coach Aryan (Male Mentor)</option>
+                    <option value="meera">Coach Meera (Female Mentor)</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="entry-explain" class="block text-[11px] font-bold text-navy uppercase tracking-wider">Help Language</label>
+                  <select id="entry-explain" class="w-full rounded-xl border border-ice-border bg-ice/70 px-3 py-2.5 text-xs font-bold text-navy focus:border-skycyan focus:bg-white focus:outline-none">
+                    <option value="marathi">मराठी (Marathi)</option>
+                    <option value="hinglish">Hinglish (Hindi + English)</option>
+                    <option value="english">Simple English</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button id="btn-start-session" class="btn-brand flex-1 rounded-2xl px-5 py-3 text-sm font-extrabold flex items-center justify-center gap-2">
+                  <span>Enter Live Studio</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <button id="btn-try-demo" class="rounded-2xl border border-ice-border bg-white hover:bg-ice px-4 py-3 text-xs font-extrabold text-navy transition">
+                  Try Demo Now
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-lg">
+              <div class="rounded-2xl bg-white/90 border border-ice-border p-3 text-center">
+                <p class="text-xs font-extrabold text-navy">Real Coach</p>
+                <p class="text-[11px] text-slate-500">Live Photo Stage</p>
+              </div>
+              <div class="rounded-2xl bg-white/90 border border-ice-border p-3 text-center">
+                <p class="text-xs font-extrabold text-navy">Two-Way Talk</p>
+                <p class="text-[11px] text-slate-500">Follow-up Questions</p>
+              </div>
+              <div class="rounded-2xl bg-white/90 border border-ice-border p-3 text-center">
+                <p class="text-xs font-extrabold text-navy">Marathi Rescue</p>
+                <p class="text-[11px] text-slate-500">Simple English</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Welcome Live Video Preview Card -->
+          <div class="lg:col-span-6">
+            <div class="glass-panel rounded-[32px] p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-2 rounded-full bg-ice border border-ice-border px-3 py-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-[11px] font-extrabold text-navy">LIVE COACH PREVIEW</span>
+                </div>
+                <button id="welcome-setup-photos-btn" class="rounded-full bg-skycyan-soft hover:bg-sky-100 border border-skycyan/30 px-3 py-1 text-[11px] font-extrabold text-skycyan transition">
+                  Setup Coach Photos
+                </button>
+              </div>
+
+              <!-- Photorealistic Video-Call Frame Preview -->
+              <div id="welcome-video-frame" class="relative aspect-[4/3] sm:aspect-[16/11] w-full rounded-3xl overflow-hidden border-2 border-ice-border bg-gradient-to-br from-[#0A2540] via-[#12365E] to-[#0A2540]">
+                <!-- Placeholder (Shown when real photo not loaded) -->
+                <div id="welcome-photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                  <div class="relative flex items-center justify-center mb-4">
+                    <span class="absolute w-28 h-28 rounded-full border border-skycyan-bright/40 animate-ping" style="animation-duration: 2.6s;"></span>
+                    <div id="welcome-avatar-initial" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-skycyan-bright to-navy-light border-2 border-white/60 flex items-center justify-center text-4xl font-extrabold text-white shadow-2xl">
+                      A
+                    </div>
+                  </div>
+                  <p id="welcome-placeholder-name" class="text-lg font-extrabold text-white">Coach Aryan</p>
+                  <p class="text-xs font-medium text-sky-200 mt-1 max-w-xs">Upload a real human portrait photo to activate the photorealistic video-call stage.</p>
+                  <button data-open-photos="true" class="mt-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 px-4 py-2 text-xs font-bold text-white backdrop-blur-md transition">
+                    Add Real Coach Photo
+                  </button>
+                </div>
+
+                <!-- Real Photo Layer -->
+                <img id="welcome-img-idle" alt="Coach Portrait" class="hidden coach-frame-img coach-portrait-breathe absolute inset-0 w-full h-full object-cover object-top" />
+
+                <!-- Bottom Video Call Overlay -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A2540]/90 via-[#0A2540]/40 to-transparent p-4 flex items-end justify-between gap-2">
+                  <div>
+                    <p id="welcome-card-coach-name" class="text-sm font-extrabold text-white">Coach Aryan</p>
+                    <p class="text-[11px] font-medium text-sky-200">Senior Communication Mentor • TECH POINT</p>
+                  </div>
+                  <button id="welcome-hear-btn" class="shrink-0 rounded-xl bg-white/95 hover:bg-white px-3 py-1.5 text-[11px] font-extrabold text-navy shadow-lg transition flex items-center gap-1.5">
+                    <span class="inline-flex items-center gap-[2px] h-3">
+                      <span class="w-[2.5px] h-1.5 rounded-full bg-skycyan"></span>
+                      <span class="w-[2.5px] h-3 rounded-full bg-navy"></span>
+                      <span class="w-[2.5px] h-2 rounded-full bg-skycyan"></span>
+                    </span>
+                    <span>Hear</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Welcome Speech Bubble -->
+              <div class="rounded-2xl bg-ice border border-ice-border p-3.5 text-xs sm:text-sm font-medium text-navy leading-relaxed">
+                "Hey there! I'm Coach Aryan from D.Tech Point. Don't worry about making mistakes — let's speak simple, confident English together."
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: LIVE VIDEO-CALL STUDIO (TWO-COLUMN DESKTOP / STACKED MOB) -->
+      <!-- ================================================================= -->
+      <section id="view-studio" class="hidden fade-up max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4">
+
+        <!-- Top Voice Status & Practice Mode Bar -->
+        <div class="glass-panel rounded-2xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Practice Mode Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
+            <button data-mode="intro" class="mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition">1. Self-Intro</button>
+            <button data-mode="interview" class="mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition">2. HR Interview</button>
+            <button data-mode="office" class="mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition">3. Office &amp; Client</button>
+            <button data-mode="viva" class="mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition">4. Stage &amp; Viva</button>
+            <button data-mode="daily" class="mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition">5. Daily &amp; Rescue</button>
+          </div>
+
+          <!-- Audio Status + Quick Speed -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="audio-status-pill" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800">
+              <span id="audio-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="audio-status-text">Voice Ready</span>
+            </span>
+            <div class="inline-flex rounded-xl bg-ice p-0.5 border border-ice-border">
+              <button data-speed="0.78" class="speed-pill px-2 py-1 rounded-lg text-[10px] font-bold transition">Slow</button>
+              <button data-speed="0.88" class="speed-pill px-2 py-1 rounded-lg text-[10px] font-bold transition">Clear</button>
+              <button data-speed="1.0" class="speed-pill px-2 py-1 rounded-lg text-[10px] font-bold transition">Normal</button>
+            </div>
+            <button id="studio-test-voice-btn" class="rounded-xl border border-skycyan/40 bg-ice hover:bg-sky-100 px-2.5 py-1 text-[10px] font-extrabold text-navy-mid transition">
+              Test Voice
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Two-Column Video-Call Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- ==================== LEFT COLUMN: REAL HUMAN COACH STAGE ==================== -->
+          <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+            <div class="glass-panel rounded-[28px] p-3.5 sm:p-4 space-y-3.5">
+
+              <!-- Coach Switch & Student Info -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 bg-ice p-1 rounded-xl border border-ice-border">
+                  <button data-coach="aryan" class="coach-switch-btn px-3 py-1 rounded-lg text-[11px] font-bold transition">Coach Aryan</button>
+                  <button data-coach="meera" class="coach-switch-btn px-3 py-1 rounded-lg text-[11px] font-bold transition">Coach Meera</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="studio-student-chip" class="text-[11px] font-bold text-slate-500 truncate max-w-[120px]"></span>
+                  <button id="studio-add-photo-btn" class="rounded-lg bg-ice hover:bg-sky-100 border border-ice-border px-2.5 py-1 text-[10px] font-extrabold text-skycyan transition">
+                    Photos
+                  </button>
+                </div>
+              </div>
+
+              <!-- PHOTOREALISTIC LIVE VIDEO-CALL FRAME -->
+              <div id="studio-video-frame" class="relative aspect-[4/4] sm:aspect-[4/3.6] w-full rounded-3xl overflow-hidden border-2 border-ice-border bg-gradient-to-br from-[#0A2540] via-[#12365E] to-[#0A2540] transition-all duration-300">
+
+                <!-- Status Badge Top-Left -->
+                <div class="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#0A2540]/75 backdrop-blur-md border border-white/20 px-3 py-1">
+                  <span id="stage-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="stage-status-badge" class="text-[10px] font-extrabold tracking-wider text-white uppercase">LIVE COACH</span>
+                </div>
+
+                <!-- Stop Audio Button (Top-Right when speaking) -->
+                <button id="stage-stop-btn" class="hidden absolute top-3 right-3 z-20 rounded-full bg-rose-600/90 hover:bg-rose-600 text-white px-3 py-1 text-[10px] font-extrabold shadow-lg transition">
+                  Stop
+                </button>
+
+                <!-- Photorealistic-Ready Initial Placeholder (NO Cartoon SVGs) -->
+                <div id="studio-photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+                  <div class="relative flex items-center justify-center mb-3">
+                    <span id="placeholder-halo" class="absolute w-28 h-28 rounded-full border border-skycyan-bright/45"></span>
+                    <div id="studio-avatar-initial" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-skycyan-bright to-navy-light border-2 border-white/70 flex items-center justify-center text-4xl font-extrabold text-white shadow-2xl">
+                      A
+                    </div>
+                  </div>
+                  <p id="studio-placeholder-name" class="text-lg font-extrabold text-white">Coach Aryan</p>
+                  <p class="text-[11px] font-medium text-sky-200 mt-0.5 max-w-[240px]">Photorealistic video-call frame ready. Add a real photo anytime.</p>
+                  <button data-open-photos="true" class="mt-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 px-3.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition">
+                    Add Real Coach Photo
+                  </button>
+                </div>
+
+                <!-- Real Human Photos (Crossfade Layer) -->
+                <img id="coach-img-idle" alt="Coach Smiling" class="hidden coach-frame-img coach-portrait-breathe absolute inset-0 w-full h-full object-cover object-top z-10 opacity-100" />
+                <img id="coach-img-speaking" alt="Coach Speaking" class="hidden coach-frame-img coach-portrait-breathe absolute inset-0 w-full h-full object-cover object-top z-10 opacity-0" />
+
+                <!-- Bottom Video HUD: Name + Animated Equalizer Bars -->
+                <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0A2540]/92 via-[#0A2540]/55 to-transparent p-3.5 flex items-end justify-between gap-2">
+                  <div>
+                    <p id="studio-coach-title" class="text-sm font-extrabold text-white leading-tight">Coach Aryan</p>
+                    <p id="studio-coach-sub" class="text-[10px] font-medium text-sky-200">Indian English Mentor • TECH POINT</p>
+                  </div>
+                  <div id="stage-eq-bars" class="flex items-end gap-[3px] h-6 px-2 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Central Pulsing Soundwave Speak Orb (Desktop/Tablet) -->
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div class="flex items-center gap-3">
+                  <div id="speak-orb-wrap" class="relative flex items-center justify-center shrink-0">
+                    <div class="wave-halo-ring"></div>
+                    <div class="wave-halo-ring"></div>
+                    <div class="wave-halo-ring"></div>
+                    <button id="btn-speak-orb" class="btn-brand relative z-10 w-16 h-16 rounded-full flex flex-col items-center justify-center gap-0.5 focus:outline-none">
+                      <div id="orb-eq" class="flex items-center gap-[2.5px] h-5">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="leading-tight">
+                    <p id="speak-orb-status" class="text-xs font-extrabold text-navy">Tap to Speak</p>
+                    <div class="flex items-center gap-2 mt-1 text-[11px] font-semibold text-slate-500">
+                      <span id="live-timer">00:00</span>
+                      <span>•</span>
+                      <span>Fillers: <strong id="live-filler-count" class="text-amber-700">0</strong></span>
+                      <span id="live-pace-badge" class="hidden rounded-full bg-ice px-2 py-0.5 text-[10px] font-bold text-navy-mid"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Spoken Language Selector -->
+                <select id="select-spoken-lang" class="rounded-xl border border-ice-border bg-ice px-2.5 py-2 text-[11px] font-bold text-navy focus:border-skycyan focus:outline-none">
+                  <option value="en-IN">en-IN (English)</option>
+                  <option value="mr-IN">mr-IN (मराठी)</option>
+                  <option value="hi-IN">hi-IN (हिंदी)</option>
+                </select>
+              </div>
+
+              <!-- Hear Yourself Playback (Shown after MediaRecorder captures audio) -->
+              <div id="hear-yourself-box" class="hidden rounded-2xl bg-ice border border-skycyan/35 p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-navy-mid">Hear Yourself vs Coach</span>
+                  <button id="btn-replay-last-coach" class="rounded-lg bg-skycyan hover:bg-navy text-white px-2.5 py-1 text-[10px] font-bold transition">
+                    Play Better Version
+                  </button>
+                </div>
+                <audio id="hear-yourself-audio" controls class="w-full h-8"></audio>
+              </div>
+
+              <!-- Live Speech Fallback Notice -->
+              <p id="speech-notice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] font-semibold text-amber-800"></p>
+            </div>
+          </div>
+
+          <!-- ==================== RIGHT COLUMN: MULTI-TURN MENTOR CHAT ==================== -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- Current Mode + Sentence Starter Hints -->
+            <div class="glass-panel rounded-3xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="current-mode-tag" class="rounded-full bg-skycyan-soft border border-skycyan/25 px-2.5 py-0.5 text-[10px] font-extrabold text-skycyan uppercase tracking-wider">Self-Introduction</span>
+                  <select id="select-explain-lang" class="rounded-lg border border-ice-border bg-ice px-2 py-1 text-[10px] font-bold text-navy focus:outline-none">
+                    <option value="marathi">Help: मराठी</option>
+                    <option value="hinglish">Help: Hinglish</option>
+                    <option value="english">Help: Simple English</option>
+                  </select>
+                </div>
+                <button id="btn-new-topic" class="rounded-xl border border-ice-border bg-white hover:bg-ice px-2.5 py-1 text-[10px] font-bold text-navy transition">
+                  New Question
+                </button>
+              </div>
+
+              <!-- Sentence Starter Hints -->
+              <div class="space-y-1.5">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shy to start? Tap an easy opening line:</p>
+                <div id="starter-hints-row" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Conversation Thread -->
+            <div id="chat-thread" class="glass-panel rounded-3xl p-4 sm:p-5 space-y-4 min-h-[300px] max-h-[540px] overflow-y-auto">
+              <!-- Messages dynamically injected here -->
+            </div>
+
+            <!-- "Adaklas Tar?" Marathi/Hindi Instant Word Rescue Bar -->
+            <div class="glass-panel rounded-2xl p-3 sm:p-3.5 border-l-4 border-l-skycyan space-y-2">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <span class="text-[11px] font-extrabold text-navy shrink-0">Adaklas Tar? (Word Rescue):</span>
+                <div class="flex-1 flex gap-2">
+                  <input id="rescue-input" type="text" placeholder="Type Marathi/Hindi word (e.g., madat, bhiti, vichar, kalji)..." class="flex-1 min-w-0 rounded-xl border border-ice-border bg-ice/70 px-3 py-1.5 text-xs font-medium text-navy placeholder:text-slate-400 focus:border-skycyan focus:bg-white focus:outline-none" />
+                  <button id="btn-rescue-find" class="rounded-xl bg-navy hover:bg-navy-mid text-white px-3 py-1.5 text-[11px] font-bold shrink-0 transition">Get English</button>
+                </div>
+              </div>
+              <div id="rescue-result" class="hidden rounded-xl bg-skycyan-soft/70 border border-skycyan/25 px-3 py-2 text-xs font-medium text-navy flex flex-wrap items-center justify-between gap-2">
+                <span id="rescue-result-text"></span>
+                <button id="btn-use-rescue" class="rounded-lg bg-white border border-skycyan/40 px-2.5 py-1 text-[10px] font-extrabold text-skycyan hover:bg-sky-50 transition">Insert Line</button>
+              </div>
+            </div>
+
+            <!-- Always-Visible Input Box + 3 One-Click Sample Buttons -->
+            <div class="glass-panel rounded-3xl p-4 space-y-3">
+              <textarea id="student-text-input" rows="2" placeholder="Speak using the voice orb OR type your answer here... (Marathi/Hindi words mixed in are totally fine!)" class="w-full rounded-2xl border border-ice-border bg-ice/60 p-3 text-sm font-medium text-navy placeholder:text-slate-400 focus:border-skycyan focus:bg-white focus:outline-none focus:ring-2 focus:ring-skycyan/20 transition resize-none"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- 3 One-Click Sample Sentences -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button data-sample="intro" class="sample-btn rounded-xl border border-ice-border bg-ice hover:bg-sky-100 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-navy-mid transition">1. Self Intro</button>
+                  <button data-sample="past" class="sample-btn rounded-xl border border-ice-border bg-ice hover:bg-sky-100 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-navy-mid transition">2. Past Event</button>
+                  <button data-sample="help" class="sample-btn rounded-xl border border-ice-border bg-ice hover:bg-sky-100 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-navy-mid transition">3. Asking Help</button>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                  <button id="btn-clear-text" class="rounded-xl px-2.5 py-2 text-[11px] font-bold text-slate-400 hover:text-navy transition">Clear</button>
+                  <button id="btn-send-answer" class="btn-brand rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                    <span>Send &amp; Check</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: PERSONAL "MY MISTAKES" NOTEBOOK                           -->
+      <!-- ================================================================= -->
+      <section id="view-mistakes" class="hidden fade-up max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy">My Mistakes Notebook</h2>
+            <p class="text-xs text-slate-500">Your recurring slip-ups are saved automatically so you can revise them in 2 minutes before an interview.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-clear-mistakes" class="rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-2 text-xs font-bold text-rose-700 transition">Clear Notebook</button>
+            <button data-nav="studio" class="btn-brand rounded-xl px-4 py-2 text-xs font-bold">Back to Studio</button>
+          </div>
+        </div>
+
+        <div id="mistakes-notebook-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 4: PROGRESS TRACKER                                          -->
+      <!-- ================================================================= -->
+      <section id="view-progress" class="hidden fade-up max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy">Progress Tracker</h2>
+            <p class="text-xs text-slate-500">Track your confidence, fluency, and speaking pace across practice sessions.</p>
+          </div>
+          <button data-nav="studio" class="btn-brand rounded-xl px-4 py-2 text-xs font-bold">Practice Again</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="glass-panel rounded-3xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sessions</p>
+            <p id="kpi-sessions" class="text-3xl font-extrabold text-navy mt-1">0</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Avg Confidence</p>
+            <p id="kpi-confidence" class="text-3xl font-extrabold text-skycyan mt-1">0%</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Practice Streak</p>
+            <p id="kpi-streak" class="text-3xl font-extrabold text-navy-mid mt-1">1 Day</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Avg Pace</p>
+            <p id="kpi-pace" class="text-3xl font-extrabold text-emerald-600 mt-1">— WPM</p>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-navy">Confidence &amp; Fluency Trend</h3>
+            <span class="text-[11px] font-bold text-skycyan">Last 10 Sessions</span>
+          </div>
+          <div id="progress-svg-container" class="w-full h-56 sm:h-64"></div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-navy">Recent History</h3>
+          <div id="progress-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 5: SHAREABLE 1080×1350 PNG SCORE CARD                        -->
+      <!-- ================================================================= -->
+      <section id="view-scorecard" class="hidden fade-up max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy">Shareable Score Card</h2>
+            <p class="text-xs text-slate-500">Download your branded 1080×1350 PNG card for WhatsApp status or LinkedIn.</p>
+          </div>
+          <button id="btn-download-scorecard" class="btn-brand rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-extrabold flex items-center gap-2">
+            <span>Download PNG Card</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-4 sm:p-6 flex flex-col items-center">
+          <canvas id="scorecard-canvas" width="1080" height="1350" class="w-full max-w-[420px] h-auto rounded-2xl shadow-xl border border-ice-border bg-white"></canvas>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-8 border-t border-ice-border bg-white/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <p class="text-[11px] font-bold text-navy-mid">
+          D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali
+        </p>
+        <p class="text-[10px] font-semibold text-slate-400">
+          TECH POINT • IT / ERP TRAINING
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL: SETUP REAL HUMAN COACH PHOTOS (INDEXEDDB)                    -->
+  <!-- =================================================================== -->
+  <div id="modal-photos" class="hidden fixed inset-0 z-50 bg-[#0A2540]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 fade-up">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-navy">Setup Real Coach Photos</h3>
+          <p class="text-xs text-slate-500">Upload real human portraits for Coach Aryan and Coach Meera. Photos are stored locally in IndexedDB so they persist across refreshes.</p>
+        </div>
+        <button data-close-modal="modal-photos" class="rounded-xl bg-ice hover:bg-sky-100 px-3 py-1.5 text-xs font-extrabold text-navy">Close</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Aryan Idle -->
+        <div class="rounded-2xl border border-ice-border bg-ice/60 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold text-navy">Coach Aryan — Listening Smile</p>
+          <div class="aspect-[4/3] rounded-xl bg-navy/10 border border-ice-border overflow-hidden flex items-center justify-center">
+            <img id="prev-aryan-idle" class="hidden w-full h-full object-cover object-top" />
+            <span id="prev-txt-aryan-idle" class="text-[11px] font-bold text-slate-400">./coach-aryan.png</span>
+          </div>
+          <input type="file" accept="image/*" data-photo-slot="aryan_idle" class="photo-upload-input block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-navy file:text-white hover:file:bg-navy-mid cursor-pointer" />
+        </div>
+
+        <!-- Aryan Speaking -->
+        <div class="rounded-2xl border border-ice-border bg-ice/60 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold text-navy">Coach Aryan — Speaking Frame</p>
+          <div class="aspect-[4/3] rounded-xl bg-navy/10 border border-ice-border overflow-hidden flex items-center justify-center">
+            <img id="prev-aryan-speaking" class="hidden w-full h-full object-cover object-top" />
+            <span id="prev-txt-aryan-speaking" class="text-[11px] font-bold text-slate-400">./coach-aryan-speaking.png</span>
+          </div>
+          <input type="file" accept="image/*" data-photo-slot="aryan_speaking" class="photo-upload-input block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-navy file:text-white hover:file:bg-navy-mid cursor-pointer" />
+        </div>
+
+        <!-- Meera Idle -->
+        <div class="rounded-2xl border border-ice-border bg-ice/60 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold text-navy">Coach Meera — Listening Smile</p>
+          <div class="aspect-[4/3] rounded-xl bg-navy/10 border border-ice-border overflow-hidden flex items-center justify-center">
+            <img id="prev-meera-idle" class="hidden w-full h-full object-cover object-top" />
+            <span id="prev-txt-meera-idle" class="text-[11px] font-bold text-slate-400">./coach-meera.png</span>
+          </div>
+          <input type="file" accept="image/*" data-photo-slot="meera_idle" class="photo-upload-input block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-navy file:text-white hover:file:bg-navy-mid cursor-pointer" />
+        </div>
+
+        <!-- Meera Speaking -->
+        <div class="rounded-2xl border border-ice-border bg-ice/60 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold text-navy">Coach Meera — Speaking Frame</p>
+          <div class="aspect-[4/3] rounded-xl bg-navy/10 border border-ice-border overflow-hidden flex items-center justify-center">
+            <img id="prev-meera-speaking" class="hidden w-full h-full object-cover object-top" />
+            <span id="prev-txt-meera-speaking" class="text-[11px] font-bold text-slate-400">./coach-meera-speaking.png</span>
+          </div>
+          <input type="file" accept="image/*" data-photo-slot="meera_speaking" class="photo-upload-input block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-navy file:text-white hover:file:bg-navy-mid cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ice-border">
+        <button id="btn-reset-photos" class="rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3.5 py-2 text-xs font-bold text-rose-700 transition">Reset Photos</button>
+        <button data-close-modal="modal-photos" class="btn-brand rounded-xl px-5 py-2 text-xs font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL: SETTINGS (PROXY, API KEY, VOICE, V2 LIVE VIDEO AVATAR)       -->
+  <!-- =================================================================== -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-[#0A2540]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 fade-up">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-navy">Voice &amp; AI Settings</h3>
+          <p class="text-xs text-slate-500">Configure neural voice, backend proxy, and speaker options.</p>
+        </div>
+        <button data-close-modal="modal-settings" class="rounded-xl bg-ice hover:bg-sky-100 px-3 py-1.5 text-xs font-extrabold text-navy">Close</button>
+      </div>
+
+      <!-- Voice Engine -->
+      <div class="space-y-3">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-navy-mid">Voice Output Engine</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-engine-set="auto" class="engine-set-btn rounded-xl border p-2.5 text-xs font-bold transition">Auto (AI Voice → Device)</button>
+          <button data-engine-set="device" class="engine-set-btn rounded-xl border p-2.5 text-xs font-bold transition">Device Voice Only</button>
+        </div>
+        <div class="space-y-1">
+          <label for="set-device-voice" class="block text-[11px] font-bold text-slate-600">Speaker Voice (Indian English prioritized)</label>
+          <select id="set-device-voice" class="w-full rounded-xl border border-ice-border bg-ice px-3 py-2 text-xs font-bold text-navy focus:border-skycyan focus:outline-none">
+            <option value="auto">Auto (Best Indian English Voice)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Backend Proxy URL -->
+      <div class="space-y-1.5 pt-2 border-t border-ice-border">
+        <label for="set-proxy-url" class="block text-xs font-extrabold text-navy">Optional Backend Proxy URL</label>
+        <p class="text-[11px] text-slate-500">For production deployment (Supabase Edge Function / Cloudflare Worker) to keep your Gemini API key off the frontend.</p>
+        <input id="set-proxy-url" type="url" placeholder="https://your-worker.example.com/api/coach" class="w-full rounded-xl border border-ice-border bg-ice/70 px-3 py-2 text-xs font-medium text-navy focus:border-skycyan focus:bg-white focus:outline-none" />
+      </div>
+
+      <!-- Optional Gemini API Key -->
+      <div class="space-y-1.5">
+        <label for="set-api-key" class="block text-xs font-extrabold text-navy">Optional Gemini API Key (Local Only)</label>
+        <p class="text-[11px] text-amber-700 font-medium">Privacy note: Stored only in this browser's localStorage. Do not share a single personal key inside public student links.</p>
+        <input id="set-api-key" type="password" placeholder="AIza..." class="w-full rounded-xl border border-ice-border bg-ice/70 px-3 py-2 text-xs font-medium text-navy focus:border-skycyan focus:bg-white focus:outline-none" />
+      </div>
+
+      <!-- Live Video Avatar (V2 Upgrade) -->
+      <div class="rounded-2xl bg-ice border border-skycyan/30 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-navy">Live Video Avatar (V2 Upgrade)</span>
+          <span class="rounded-full bg-skycyan-soft border border-skycyan/30 px-2 py-0.5 text-[9px] font-extrabold text-skycyan uppercase">Optional Future Upgrade</span>
+        </div>
+        <p class="text-[11px] text-slate-600 leading-relaxed">
+          Plug in a real-time lip-sync video streaming webhook (HeyGen / D-ID / Simli) here when upgrading TECH POINT to full streaming video avatars.
+        </p>
+        <input id="set-video-webhook" type="url" placeholder="https://api.avatar-provider.com/stream-webhook (Optional)" class="w-full rounded-xl border border-ice-border bg-white px-3 py-2 text-xs font-medium text-navy focus:border-skycyan focus:outline-none" />
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-ice-border">
+        <button id="btn-change-student" class="rounded-xl border border-ice-border bg-ice hover:bg-sky-100 px-3.5 py-2 text-xs font-bold text-navy">Switch Student</button>
+        <button id="btn-save-settings" class="btn-brand rounded-xl px-5 py-2 text-xs font-bold">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- COMPLETE APPLICATION LOGIC                                          -->
+  <!-- =================================================================== -->
+  <script>
+    /**********************************************************************
+     * 1. BRAND LOGO (SHARP MINIMAL GEOMETRIC INLINE SVG)
+     **********************************************************************/
+    function getTechPointEmblemSVG(cls = 'w-full h-full') {
+      return `
+        <svg class="${cls}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="TECH POINT Emblem">
+          <defs>
+            <linearGradient id="tpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#28B8F0" />
+              <stop offset="50%" stop-color="#0099DB" />
+              <stop offset="100%" stop-color="#0A2540" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#tpGrad)" stroke-width="11" stroke-dasharray="255 60" stroke-linecap="round" transform="rotate(-110 60 60)" />
+          <path d="M 32 42 H 68 M 50 42 V 80" fill="none" stroke="#0A2540" stroke-width="10" stroke-linecap="round" />
+          <path d="M 66 42 H 78 C 90 42 96 49 96 58 C 96 67 90 73 78 73 H 66 V 80" fill="none" stroke="url(#tpGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
+    function getTechPointWordmarkHTML() {
+      return `
+        <div class="flex items-center gap-3.5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-2 border border-ice-border shadow-md shrink-0">
+            ${getTechPointEmblemSVG('w-full h-full')}
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-[0.04em] text-navy leading-none">TECH POINT</div>
+            <div class="text-xs sm:text-sm font-bold text-skycyan mt-1 tracking-wide">IT / ERP Training • D.Tech AI Coach</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**********************************************************************
+     * 2. INDEXEDDB COACH PHOTO MANAGER (PERSISTENT LOCAL STORAGE)
+     **********************************************************************/
+    const PHOTO_DB_NAME = 'dtech_coach_photos_db';
+    const PHOTO_STORE = 'photos';
+    const DEFAULT_PHOTO_PATHS = {
+      aryan_idle: './coach-aryan.png',
+      aryan_speaking: './coach-aryan-speaking.png',
+      meera_idle: './coach-meera.png',
+      meera_speaking: './coach-meera-speaking.png'
+    };
+
+    const photoURLCache = {
+      aryan_idle: null,
+      aryan_speaking: null,
+      meera_idle: null,
+      meera_speaking: null
+    };
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(PHOTO_DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+              db.createObjectStore(PHOTO_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function savePhotoBlob(slotKey, blob) {
+      const objUrl = URL.createObjectURL(blob);
+      photoURLCache[slotKey] = objUrl;
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).put(blob, slotKey);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        // Graceful fallback: remains in-memory for this session
+      }
+      applyCoachPhotos();
+    }
+
+    async function loadAllSavedPhotos() {
+      try {
+        const db = await openPhotoDB();
+        const keys = Object.keys(DEFAULT_PHOTO_PATHS);
+        for (const key of keys) {
+          await new Promise((resolve) => {
+            const tx = db.transaction(PHOTO_STORE, 'readonly');
+            const req = tx.objectStore(PHOTO_STORE).get(key);
+            req.onsuccess = () => {
+              if (req.result) {
+                photoURLCache[key] = URL.createObjectURL(req.result);
+              }
+              resolve();
+            };
+            req.onerror = () => resolve();
+          });
+        }
+      } catch (err) {}
+      applyCoachPhotos();
+    }
+
+    async function resetAllPhotos() {
+      Object.keys(photoURLCache).forEach((k) => { photoURLCache[k] = null; });
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).clear();
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+      } catch (err) {}
+      applyCoachPhotos();
+      showToast('Coach photos reset.');
+    }
+
+    function applyCoachPhotos() {
+      const c = state.coachId;
+      const idleSrc = photoURLCache[`${c}_idle`] || DEFAULT_PHOTO_PATHS[`${c}_idle`];
+      const speakSrc = photoURLCache[`${c}_speaking`] || DEFAULT_PHOTO_PATHS[`${c}_speaking`];
+
+      // Update Modal Previews
+      ['aryan_idle', 'aryan_speaking', 'meera_idle', 'meera_speaking'].forEach((slot) => {
+        const domId = slot.replace('_', '-');
+        const img = document.getElementById(`prev-${domId}`);
+        const txt = document.getElementById(`prev-txt-${domId}`);
+        if (!img) return;
+        if (photoURLCache[slot]) {
+          img.src = photoURLCache[slot];
+          img.classList.remove('hidden');
+          if (txt) txt.classList.add('hidden');
+        } else {
+          img.classList.add('hidden');
+          if (txt) txt.classList.remove('hidden');
+        }
+      });
+
+      // Studio Stage Images (with graceful fallback to placeholder)
+      const sIdle = document.getElementById('coach-img-idle');
+      const sSpeak = document.getElementById('coach-img-speaking');
+      const sPlaceholder = document.getElementById('studio-photo-placeholder');
+
+      sIdle.onload = () => {
+        sIdle.classList.remove('hidden');
+        sPlaceholder.classList.add('hidden');
+      };
+      sIdle.onerror = () => {
+        sIdle.classList.add('hidden');
+        sPlaceholder.classList.remove('hidden');
+      };
+      sIdle.src = idleSrc;
+
+      sSpeak.onload = () => {
+        sSpeak.classList.remove('hidden');
+      };
+      sSpeak.onerror = () => {
+        sSpeak.classList.add('hidden');
+      };
+      sSpeak.src = speakSrc;
+
+      // Welcome Preview
+      const wIdle = document.getElementById('welcome-img-idle');
+      const wPlaceholder = document.getElementById('welcome-photo-placeholder');
+      wIdle.onload = () => {
+        wIdle.classList.remove('hidden');
+        wPlaceholder.classList.add('hidden');
+      };
+      wIdle.onerror = () => {
+        wIdle.classList.add('hidden');
+        wPlaceholder.classList.remove('hidden');
+      };
+      wIdle.src = idleSrc;
+    }
+
+    /**********************************************************************
+     * 3. STATE, DATA & DICTIONARIES
+     **********************************************************************/
+    const KEYS = {
+      student: 'dtech_v4_student',
+      history: 'dtech_v4_history',
+      mistakes: 'dtech_v4_mistakes',
+      settings: 'dtech_v4_settings'
+    };
+
+    const COACHES = {
+      aryan: {
+        name: 'Coach Aryan',
+        initial: 'A',
+        role: 'Senior Communication Mentor • TECH POINT',
+        geminiVoice: 'Charon',
+        greeting: (name) => `Hey ${name}! I'm Coach Aryan from D.Tech Point. Don't worry about making mistakes — let's speak simple, confident English together. Tell me a little about yourself!`
+      },
+      meera: {
+        name: 'Coach Meera',
+        initial: 'M',
+        role: 'Soft Skills & Interview Mentor • TECH POINT',
+        geminiVoice: 'Kore',
+        greeting: (name) => `Hi ${name}! I'm Coach Meera from D.Tech Point. Relax and speak at your own pace. Tell me a little about yourself or your college!`
+      }
+    };
+
+    const MODES = {
+      intro: {
+        label: 'Self-Introduction',
+        opener: 'Let’s start with a warm self-introduction. Tell me your name, your city, and what you’re studying or working on.',
+        starters: [
+          'Hi, my name is...',
+          'I am from Pune and I am studying...',
+          'My goal is to get a job in...'
+        ]
+      },
+      interview: {
+        label: 'HR Interview',
+        opener: 'Welcome to your mock HR interview! Tell me about your strongest skill or a project you worked on recently.',
+        starters: [
+          'In my project, my main role was...',
+          'My biggest strength is that I...',
+          'I solved a problem when...'
+        ]
+      },
+      office: {
+        label: 'Office & Client',
+        opener: 'Imagine your manager asks for an update on a delayed task. How would you reply politely?',
+        starters: [
+          'Actually, what happened was...',
+          'I need a little more time because...',
+          'Thank you for understanding, I will finish it by...'
+        ]
+      },
+      viva: {
+        label: 'Stage & Viva',
+        opener: 'Speak for 20 seconds as if you are on stage explaining your favorite subject or topic to your class.',
+        starters: [
+          'Good morning everyone, today I will talk about...',
+          'The main reason I like this topic is...',
+          'In simple words, it helps us to...'
+        ]
+      },
+      daily: {
+        label: 'Daily & Rescue',
+        opener: 'Tell me what you did yesterday in 2 or 3 simple lines. If you forget an English word, just say the Marathi or Hindi word!',
+        starters: [
+          'Yesterday I went to...',
+          'I met my friend and we...',
+          'I am trying to learn...'
+        ]
+      }
+    };
+
+    const SAMPLES = {
+      intro: 'Myself Rahul, I am coming from Pune and I am having interest in IT job.',
+      past: 'Yesterday I go to college and my friend tell me he didn’t went for interview.',
+      help: 'Actually I am having a doubt in this task, please explain me again and revert back.'
+    };
+
+    const RESCUE_DICT = [
+      { key: 'madat', en: 'help', ex: 'Could you please help me with this?' },
+      { key: 'bhiti', en: 'fear / nervousness', ex: 'I feel a little nervousness while speaking on stage.' },
+      { key: 'vichar', en: 'idea / thought', ex: 'I have a good idea for this project.' },
+      { key: 'kalji', en: 'worry', ex: 'No need to worry, I will complete the work on time.' },
+      { key: 'vel', en: 'time', ex: 'I need a little more time to finish this task.' },
+      { key: 'mahiti', en: 'information', ex: 'Please share the basic information about the batch.' },
+      { key: 'chukun', en: 'by mistake', ex: 'By mistake, I sent the wrong file.' },
+      { key: 'samasya', en: 'problem / issue', ex: 'I found a small problem in the code.' },
+      { key: 'abhyas', en: 'study / practice', ex: 'I am doing regular practice to speak clearly.' },
+      { key: 'kaam', en: 'work / task', ex: 'I finished my work before the deadline.' },
+      { key: 'sopa', en: 'simple / easy', ex: 'Please explain it in simple words.' },
+      { key: 'gost', en: 'thing / topic', ex: 'I want to share one important thing with you.' }
+    ];
+
+    const HARD_TO_EASY = [
+      { hard: 'utilize', easy: 'use' }, { hard: 'commence', easy: 'start' },
+      { hard: 'facilitate', easy: 'help' }, { hard: 'articulate', easy: 'speak clearly' },
+      { hard: 'comprehend', easy: 'understand' }, { hard: 'endeavor', easy: 'try' },
+      { hard: 'reside', easy: 'live' }, { hard: 'assist', easy: 'help' },
+      { hard: 'purchase', easy: 'buy' }, { hard: 'inform', easy: 'tell' },
+      { hard: 'require', easy: 'need' }, { hard: 'immediately', easy: 'right away' },
+      { hard: 'additional', easy: 'more' }, { hard: 'modify', easy: 'change' },
+      { hard: 'obtain', easy: 'get' }, { hard: 'demonstrate', easy: 'show' },
+      { hard: 'revert back', easy: 'reply' }
+    ];
+
+    const FILLERS = ['um', 'uh', 'umm', 'aaa', 'ah', 'er', 'actually', 'basically', 'like', 'you know'];
+
+    const state = {
+      student: null,
+      coachId: 'aryan',
+      mode: 'intro',
+      explainLang: 'marathi',
+      spokenLang: 'en-IN',
+      speechRate: 0.88,
+      muted: false,
+      settings: {
+        voiceEngine: 'auto',
+        selectedVoiceURI: 'auto',
+        proxyUrl: '',
+        apiKey: '',
+        videoWebhook: ''
+      },
+      history: [],
+      mistakes: [],
+      chat: [],
+      lastCoachSpeech: '',
+      lastBetterSentence: '',
+      lastAnalysis: null,
+      // Audio / Voice internals
+      audioCtx: null,
+      voices: [],
+      activeAudioEl: null,
+      activeUtterance: null,
+      keepAliveTimer: null,
+      watchdogTimer: null,
+      cadenceTimer: null,
+      analyserRAF: null,
+      // Recording internals
+      isListening: false,
+      recognition: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      timerSec: 0,
+      timerInt: null,
+      startTimeMs: 0
+    };
+
+    function loadPersisted() {
+      try {
+        const s = localStorage.getItem(KEYS.student);
+        if (s) state.student = JSON.parse(s);
+        const h = localStorage.getItem(KEYS.history);
+        if (h) state.history = JSON.parse(h);
+        const m = localStorage.getItem(KEYS.mistakes);
+        if (m) state.mistakes = JSON.parse(m);
+        const cfg = localStorage.getItem(KEYS.settings);
+        if (cfg) state.settings = { ...state.settings, ...JSON.parse(cfg) };
+      } catch (e) {}
+    }
+
+    function persist(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function stripForSpeech(text) {
+      return (text || '')
+        .replace(/[*_`#>\[\]~]/g, '')
+        .replace(/[→←•]/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    /**********************************************************************
+     * 4. DUAL-LAYER VOICE OUTPUT ENGINE + PHOTO CROSSFADE
+     **********************************************************************/
+    function setAudioBadge(text, tone = 'ready') {
+      const pill = document.getElementById('audio-status-pill');
+      const dot = document.getElementById('audio-status-dot');
+      const txt = document.getElementById('audio-status-text');
+      const hDot = document.getElementById('hdr-sound-dot');
+      if (!pill || !txt) return;
+      txt.textContent = text;
+      const map = {
+        ready: ['bg-emerald-50 border-emerald-200 text-emerald-800', 'bg-emerald-500'],
+        speaking: ['bg-skycyan-soft border-skycyan text-navy-mid', 'bg-skycyan animate-pulse'],
+        loading: ['bg-amber-50 border-amber-200 text-amber-800', 'bg-amber-500 animate-pulse'],
+        muted: ['bg-slate-100 border-slate-300 text-slate-600', 'bg-slate-400'],
+        warn: ['bg-rose-50 border-rose-200 text-rose-800', 'bg-rose-500']
+      };
+      const [pCls, dCls] = map[tone] || map.ready;
+      pill.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-extrabold ${pCls}`;
+      if (dot) dot.className = `w-1.5 h-1.5 rounded-full ${dCls}`;
+      if (hDot) hDot.className = `w-2 h-2 rounded-full ${state.muted ? 'bg-slate-400' : dCls}`;
+    }
+
+    function setStageVisualState(mode) {
+      const frame = document.getElementById('studio-video-frame');
+      const badge = document.getElementById('stage-status-badge');
+      const dot = document.getElementById('stage-status-dot');
+      const eq = document.getElementById('stage-eq-bars');
+      const stopBtn = document.getElementById('stage-stop-btn');
+
+      frame.classList.remove('coach-stage-speaking', 'coach-stage-listening');
+      eq.classList.remove('eq-active');
+      stopBtn.classList.add('hidden');
+
+      if (mode === 'speaking') {
+        frame.classList.add('coach-stage-speaking');
+        badge.textContent = 'SPEAKING';
+        dot.className = 'w-2 h-2 rounded-full bg-skycyan-bright animate-pulse';
+        eq.classList.add('eq-active');
+        stopBtn.classList.remove('hidden');
+      } else if (mode === 'listening') {
+        frame.classList.add('coach-stage-listening');
+        badge.textContent = 'LISTENING';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+      } else if (mode === 'thinking') {
+        badge.textContent = 'THINKING';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      } else {
+        badge.textContent = 'LIVE COACH';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        setSpeakingFrameOpacity(0);
+      }
+    }
+
+    function setSpeakingFrameOpacity(amount) {
+      const sSpeak = document.getElementById('coach-img-speaking');
+      if (!sSpeak || sSpeak.classList.contains('hidden')) return;
+      sSpeak.style.opacity = amount > 0.25 ? '1' : '0';
+    }
+
+    function startCadenceCrossfade() {
+      stopCadenceCrossfade();
+      let open = false;
+      state.cadenceTimer = setInterval(() => {
+        open = !open;
+        setSpeakingFrameOpacity(open ? 1 : 0);
+      }, 220);
+    }
+
+    function stopCadenceCrossfade() {
+      if (state.cadenceTimer) { clearInterval(state.cadenceTimer); state.cadenceTimer = null; }
+      setSpeakingFrameOpacity(0);
+    }
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!state.audioCtx) state.audioCtx = new AC();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.resume();
+      } catch (e) {}
+    }
+
+    function playChime() {
+      return new Promise((resolve) => {
+        try {
+          unlockAudio();
+          const ctx = state.audioCtx;
+          if (!ctx) { resolve(); return; }
+          const now = ctx.currentTime;
+          const tone = (freq, start, dur) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + dur + 0.02);
+          };
+          tone(523.25, now, 0.15);
+          tone(659.25, now + 0.13, 0.22);
+          setTimeout(resolve, 380);
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      state.voices = all;
+      const sel = document.getElementById('set-device-voice');
+      if (!sel) return;
+      const indian = all.filter((v) => /en[-_]IN/i.test(v.lang) || /india|ravi|heera|veena|rishi|neerja|prabhat|swara|madhur/i.test(v.name));
+      const others = all.filter((v) => !indian.includes(v) && /^en/i.test(v.lang));
+      const list = [...indian, ...others];
+      sel.innerHTML = `<option value="auto">Auto (${indian.length ? 'Indian English - Best' : 'Clearest English'})</option>` +
+        list.map((v) => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+      if ([...sel.options].some((o) => o.value === state.settings.selectedVoiceURI)) {
+        sel.value = state.settings.selectedVoiceURI;
+      }
+    }
+
+    function pickBestVoice() {
+      const all = state.voices.length ? state.voices : ('speechSynthesis' in window ? window.speechSynthesis.getVoices() : []);
+      if (!all.length) return null;
+      if (state.settings.selectedVoiceURI !== 'auto') {
+        const hit = all.find((v) => v.voiceURI === state.settings.selectedVoiceURI);
+        if (hit) return hit;
+      }
+      const isMeera = state.coachId === 'meera';
+      const femaleRe = /heera|veena|neerja|swara|female|woman|zira|samantha|aria/i;
+      const maleRe = /ravi|rishi|prabhat|madhur|male|man|david|daniel|mark/i;
+      const gRe = isMeera ? femaleRe : maleRe;
+      return (
+        all.find((v) => /en[-_]IN/i.test(v.lang) && gRe.test(v.name)) ||
+        all.find((v) => /en[-_]IN/i.test(v.lang)) ||
+        all.find((v) => /^en/i.test(v.lang) && gRe.test(v.name)) ||
+        all.find((v) => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function stopCoachAudio() {
+      if (state.watchdogTimer) { clearTimeout(state.watchdogTimer); state.watchdogTimer = null; }
+      if (state.keepAliveTimer) { clearInterval(state.keepAliveTimer); state.keepAliveTimer = null; }
+      if (state.analyserRAF) { cancelAnimationFrame(state.analyserRAF); state.analyserRAF = null; }
+      stopCadenceCrossfade();
+      if (state.activeAudioEl) {
+        try { state.activeAudioEl.pause(); state.activeAudioEl.src = ''; } catch (e) {}
+        state.activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      state.activeUtterance = null;
+      if (!state.isListening) setStageVisualState('idle');
+    }
+
+    function pcm16ToWavBlob(base64, sampleRate = 24000) {
+      const bin = atob(base64);
+      const pcm = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
+      const buf = new ArrayBuffer(44 + pcm.length);
+      const dv = new DataView(buf);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); dv.setUint32(4, 36 + pcm.length, true); ws(8, 'WAVE');
+      ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+      dv.setUint16(22, 1, true); dv.setUint32(24, sampleRate, true);
+      dv.setUint32(28, sampleRate * 2, true); dv.setUint16(32, 2, true);
+      dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, pcm.length, true);
+      new Uint8Array(buf, 44).set(pcm);
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function speakViaGeminiTTS(cleanText) {
+      const hasProxy = Boolean(state.settings.proxyUrl && state.settings.proxyUrl.trim());
+      const apiKey = (state.settings.apiKey || '').trim();
+      const url = hasProxy
+        ? state.settings.proxyUrl.trim()
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+      setAudioBadge('Loading AI Voice...', 'loading');
+      const voiceName = COACHES[state.coachId].geminiVoice;
+      const body = hasProxy
+        ? { type: 'tts', text: cleanText, voiceName }
+        : {
+            contents: [{ parts: [{ text: `Speak naturally, warmly, and clearly in friendly Indian English as a supportive mentor: ${cleanText}` }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+            },
+            model: 'gemini-2.5-flash-preview-tts'
+          };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('TTS unavailable');
+      const data = await res.json();
+      const part = data?.candidates?.[0]?.content?.parts?.[0];
+      const audioData = part?.inlineData?.data;
+      const mimeType = part?.inlineData?.mimeType || '';
+      if (!audioData) throw new Error('No audio');
+
+      const rateMatch = mimeType.match(/rate=(\d+)/);
+      const blob = pcm16ToWavBlob(audioData, rateMatch ? parseInt(rateMatch[1], 10) : 24000);
+      const audioUrl = URL.createObjectURL(blob);
+      const audio = new Audio(audioUrl);
+      audio.playbackRate = state.speechRate;
+      state.activeAudioEl = audio;
+
+      try {
+        unlockAudio();
+        const ctx = state.audioCtx;
+        if (ctx) {
+          const src = ctx.createMediaElementSource(audio);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          analyser.connect(ctx.destination);
+          const arr = new Uint8Array(analyser.frequencyBinCount);
+          const tick = () => {
+            if (!state.activeAudioEl) return;
+            analyser.getByteFrequencyData(arr);
+            const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+            setSpeakingFrameOpacity(avg / 90);
+            state.analyserRAF = requestAnimationFrame(tick);
+          };
+          audio.onplay = () => {
+            setStageVisualState('speaking');
+            setAudioBadge(`AI Voice (${state.speechRate}x)`, 'speaking');
+            tick();
+          };
+        }
+      } catch (e) {
+        audio.onplay = () => {
+          setStageVisualState('speaking');
+          setAudioBadge(`AI Voice (${state.speechRate}x)`, 'speaking');
+          startCadenceCrossfade();
+        };
+      }
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        stopCoachAudio();
+        setAudioBadge('Voice Ready', 'ready');
+      };
+      audio.onerror = () => {
+        URL.revokeObjectURL(audioUrl);
+        stopCoachAudio();
+        speakViaDeviceTTS(cleanText);
+      };
+      await audio.play();
+    }
+
+    function speakViaDeviceTTS(cleanText) {
+      if (!('speechSynthesis' in window)) {
+        setAudioBadge('Voice unsupported', 'warn');
+        setStageVisualState('idle');
+        return;
+      }
+      unlockAudio();
+      const busy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (busy) window.speechSynthesis.cancel();
+
+      const go = () => {
+        try {
+          window.speechSynthesis.resume();
+          const u = new SpeechSynthesisUtterance(cleanText);
+          state.activeUtterance = u;
+          const v = pickBestVoice();
+          if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-IN'; }
+          u.rate = state.speechRate;
+          u.pitch = state.coachId === 'meera' ? 1.07 : 0.96;
+
+          let started = false;
+          state.watchdogTimer = setTimeout(() => {
+            if (!started) {
+              setAudioBadge('Tap Test Voice', 'warn');
+              setStageVisualState('idle');
+            }
+          }, 1050);
+
+          u.onstart = () => {
+            started = true;
+            if (state.watchdogTimer) { clearTimeout(state.watchdogTimer); state.watchdogTimer = null; }
+            setStageVisualState('speaking');
+            setAudioBadge(`Device Voice (${state.speechRate}x)`, 'speaking');
+            startCadenceCrossfade();
+            if (state.keepAliveTimer) clearInterval(state.keepAliveTimer);
+            state.keepAliveTimer = setInterval(() => {
+              if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.pause();
+                window.speechSynthesis.resume();
+              }
+            }, 9000);
+          };
+
+          u.onend = () => {
+            stopCoachAudio();
+            setAudioBadge('Voice Ready', 'ready');
+          };
+
+          u.onerror = () => {
+            stopCoachAudio();
+            setAudioBadge('Voice Ready', 'ready');
+          };
+
+          window.speechSynthesis.speak(u);
+        } catch (err) {
+          stopCoachAudio();
+          setAudioBadge('Tap Test Voice', 'warn');
+        }
+      };
+
+      if (busy) setTimeout(go, 80); else go();
+    }
+
+    async function speakCoach(text) {
+      const clean = stripForSpeech(text);
+      if (!clean) return;
+      state.lastCoachSpeech = clean;
+      stopCoachAudio();
+      if (state.muted) {
+        setAudioBadge('Audio Muted', 'muted');
+        return;
+      }
+      if (state.settings.voiceEngine === 'auto' && (state.settings.apiKey || state.settings.proxyUrl)) {
+        try {
+          await speakViaGeminiTTS(clean);
+          return;
+        } catch (err) {
+          // Graceful fallback to Device TTS
+        }
+      }
+      speakViaDeviceTTS(clean);
+    }
+
+    /**********************************************************************
+     * 5. VOICE INPUT + MEDIARECORDER ("HEAR YOURSELF") + PACE CHECK
+     **********************************************************************/
+    function countFillers(text) {
+      const lower = (text || '').toLowerCase();
+      let c = 0;
+      FILLERS.forEach((f) => {
+        const m = lower.match(new RegExp(`\\b${f}\\b`, 'gi'));
+        if (m) c += m.length;
+      });
+      return c;
+    }
+
+    function updateLiveStats() {
+      const val = document.getElementById('student-text-input').value;
+      document.getElementById('live-filler-count').textContent = countFillers(val);
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInt);
+      state.timerSec = 0;
+      state.startTimeMs = Date.now();
+      document.getElementById('live-timer').textContent = '00:00';
+      state.timerInt = setInterval(() => {
+        state.timerSec += 1;
+        const mm = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+        const ss = String(state.timerSec % 60).padStart(2, '0');
+        document.getElementById('live-timer').textContent = `${mm}:${ss}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerInt);
+      state.timerInt = null;
+    }
+
+    async function startVoiceAndAudioCapture() {
+      unlockAudio();
+      const notice = document.getElementById('speech-notice');
+      notice.classList.add('hidden');
+      stopCoachAudio();
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        notice.textContent = 'Live voice input is not supported in this browser frame. You can type below or tap one of the 3 sample buttons!';
+        notice.classList.remove('hidden');
+        document.getElementById('student-text-input').focus();
+        return;
+      }
+
+      // Optional MediaRecorder for "Hear Yourself" playback
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mr = new MediaRecorder(stream);
+          state.audioChunks = [];
+          mr.ondataavailable = (e) => { if (e.data.size > 0) state.audioChunks.push(e.data); };
+          mr.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            if (state.audioChunks.length > 0) {
+              const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
+              const audioEl = document.getElementById('hear-yourself-audio');
+              audioEl.src = URL.createObjectURL(blob);
+              document.getElementById('hear-yourself-box').classList.remove('hidden');
+            }
+          };
+          mr.start();
+          state.mediaRecorder = mr;
+        }
+      } catch (e) {
+        // Gracefully skip Hear Yourself if denied/unsupported
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = state.spokenLang;
+        rec.continuous = true;
+        rec.interimResults = true;
+        let finalStr = document.getElementById('student-text-input').value.trim();
+
+        rec.onstart = () => {
+          state.isListening = true;
+          document.getElementById('speak-orb-wrap').classList.add('orb-listening');
+          document.getElementById('orb-eq').classList.add('eq-active');
+          document.getElementById('speak-orb-status').textContent = 'Listening... Tap to Stop';
+          setStageVisualState('listening');
+          startTimer();
+        };
+
+        rec.onresult = (ev) => {
+          let interim = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const chunk = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) finalStr += (finalStr ? ' ' : '') + chunk.trim();
+            else interim += chunk;
+          }
+          document.getElementById('student-text-input').value = (finalStr + ' ' + interim).trim();
+          updateLiveStats();
+        };
+
+        rec.onerror = () => {
+          stopVoiceCapture(false);
+          notice.textContent = 'Could not capture audio right now. You can type your answer or use a sample button below.';
+          notice.classList.remove('hidden');
+        };
+
+        rec.onend = () => {
+          if (state.isListening) stopVoiceCapture(false);
+        };
+
+        state.recognition = rec;
+        rec.start();
+      } catch (err) {
+        stopVoiceCapture(false);
+      }
+    }
+
+    function stopVoiceCapture(autoSend) {
+      state.isListening = false;
+      stopTimer();
+      document.getElementById('speak-orb-wrap').classList.remove('orb-listening');
+      document.getElementById('orb-eq').classList.remove('eq-active');
+      document.getElementById('speak-orb-status').textContent = 'Tap to Speak';
+      setStageVisualState('idle');
+
+      try { state.recognition && state.recognition.stop(); } catch (e) {}
+      try {
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          state.mediaRecorder.stop();
+        }
+      } catch (e) {}
+
+      // Gentle WPM pace badge
+      const text = document.getElementById('student-text-input').value.trim();
+      const words = text.split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(0.1, state.timerSec / 60);
+      const wpm = words > 2 ? Math.round(words / mins) : 0;
+      const badge = document.getElementById('live-pace-badge');
+      if (wpm > 0) {
+        badge.classList.remove('hidden');
+        if (wpm > 155) {
+          badge.textContent = `${wpm} WPM • Slow down slightly`;
+          badge.className = 'rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-800';
+        } else {
+          badge.textContent = `${wpm} WPM • Good pace`;
+          badge.className = 'rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+      }
+
+      if (autoSend && text.length > 2) handleStudentTurn();
+    }
+
+    /**********************************************************************
+     * 6. HUMAN-LIKE MENTOR ANALYSIS (GEMINI + RICH LOCAL FALLBACK)
+     **********************************************************************/
+    async function analyzeWithGemini(text) {
+      const hasProxy = Boolean(state.settings.proxyUrl && state.settings.proxyUrl.trim());
+      const apiKey = (state.settings.apiKey || '').trim();
+      if (!hasProxy && !apiKey) throw new Error('No key/proxy');
+
+      const firstName = (state.student?.name || 'friend').split(' ')[0];
+      const coachName = COACHES[state.coachId].name;
+      const explainLangName = state.explainLang === 'marathi' ? 'simple Marathi (Devanagari)' : state.explainLang === 'hinglish' ? 'simple Hinglish (Hindi in English letters)' : 'very simple English';
+
+      const prompt = `You are ${coachName}, a warm, real human-like Indian English mentor at TECH POINT (IT / ERP Training).
+Student name: ${firstName}. Mode: ${MODES[state.mode].label}.
+Student said: "${text}"
+
+Instructions:
+1. Start "mentorReply" with warm praise for something specific they did well, using natural contractions ("I'm", "that's", "let's").
+2. Gently mention 1-2 main fixes max in plain language.
+3. End "mentorReply" with a natural follow-up question based on what the student actually said.
+4. Provide "betterPolite" (interview/office polite version), "betterCasual" (friendly casual version), and "evenSimpler" (ultra-short easy version).
+5. Provide every mistake's "reason" in ${explainLangName}.
+6. Include any tough words swapped to easy words in "hardToEasy".
+Return JSON only.`;
+
+      const url = hasProxy
+        ? state.settings.proxyUrl.trim()
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const payload = hasProxy
+        ? { type: 'analyze', prompt }
+        : {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  mentorReply: { type: 'STRING' },
+                  betterPolite: { type: 'STRING' },
+                  betterCasual: { type: 'STRING' },
+                  evenSimpler: { type: 'STRING' },
+                  mistakes: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        wrong: { type: 'STRING' },
+                        right: { type: 'STRING' },
+                        reason: { type: 'STRING' }
+                      }
+                    }
+                  },
+                  hardToEasy: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        hard: { type: 'STRING' },
+                        easy: { type: 'STRING' }
+                      }
+                    }
+                  },
+                  confidenceScore: { type: 'INTEGER' },
+                  fluencyScore: { type: 'INTEGER' },
+                  followUp: { type: 'STRING' }
+                }
+              }
+            }
+          };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('API error');
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!raw) throw new Error('Empty JSON');
+      return JSON.parse(raw);
+    }
+
+    function analyzeLocally(text) {
+      const firstName = (state.student?.name || 'friend').split(' ')[0];
+      const explain = state.explainLang;
+      let fixed = text.trim();
+      const mistakes = [];
+
+      const patterns = [
+        { re: /\bmyself\s+([a-z]+)/i, wrong: 'Myself [Name]', right: 'My name is [Name]', rep: (m) => `My name is ${m[1]}`, mr: 'स्वतःचे नाव सांगताना "Myself" ऐवजी "My name is" बोला.', hi: 'Apna naam batate waqt "Myself" nahi, "My name is" boliye.', en: 'Say "My name is" instead of "Myself".' },
+        { re: /\bi am coming from\s+([a-z]+)/i, wrong: 'I am coming from', right: 'I am from', rep: (m) => `I am from ${m[1]}`, mr: 'तुमच्या शहराचे नाव सांगताना सोपे "I am from" वापरा.', hi: 'City batane ke liye simple "I am from" use karein.', en: 'Simply say "I am from [city]".' },
+        { re: /\byesterday i go\b/i, wrong: 'Yesterday I go', right: 'Yesterday I went', rep: () => 'Yesterday I went', mr: 'कालची गोष्ट सांगताना "go" ऐवजी "went" वापरा.', hi: 'Kal ki baat ke liye "go" ki jagah "went" boliye.', en: 'Use "went" for yesterday.' },
+        { re: /\bdid(n['’]t| not) went\b/i, wrong: "didn't went", right: "didn't go", rep: () => "didn't go", mr: '"didn\'t" नंतर नेहमी मूळ क्रियापद "go" येते.', hi: '"didn\'t" ke baad hamesha "go" aata hai.', en: 'After "didn\'t", always use "go".' },
+        { re: /\b(friend|he|she)\s+tell\b/i, wrong: 'tell (past)', right: 'told', rep: (m) => `${m[1]} told`, mr: 'भूतकाळात सांगितले हे म्हणताना "told" वापरा.', hi: 'Past mein kisi ne bataya toh "told" boliye.', en: 'Use "told" for past tense.' },
+        { re: /\bi am having\b/i, wrong: 'I am having', right: 'I have', rep: () => 'I have', mr: '"I am having" ऐवजी सोपे "I have" वापरा.', hi: '"I am having" ki jagah simple "I have" boliye.', en: 'Say "I have" instead of "I am having".' },
+        { re: /\bhe don['’]t\b/i, wrong: "he don't", right: "he doesn't", rep: () => "he doesn't", mr: 'he / she सोबत "doesn\'t" वापरतात.', hi: 'he / she ke saath "doesn\'t" use karte hain.', en: 'Use "doesn\'t" with he or she.' },
+        { re: /\bexplain me\b/i, wrong: 'explain me', right: 'explain to me', rep: () => 'explain to me', mr: '"explain" नंतर नेहमी "to" लावा.', hi: '"explain" ke baad "to" lagaiye.', en: 'Say "explain to me".' },
+        { re: /\bmore better\b/i, wrong: 'more better', right: 'better', rep: () => 'better', mr: 'फक्त "better" पुरेसे आहे.', hi: 'Sirf "better" kafi hai.', en: 'Just say "better".' },
+        { re: /\brevert back\b/i, wrong: 'revert back', right: 'reply', rep: () => 'reply', mr: '"revert back" ऐवजी सोपे "reply" बोला.', hi: '"revert back" ki jagah "reply" boliye.', en: 'Use "reply" instead of "revert back".' },
+        { re: /\bpass out\b/i, wrong: 'pass out (graduate)', right: 'graduated / finished college', rep: () => 'finished college', mr: 'कॉलेज पूर्ण झाले यासाठी "finished college" वापरा.', hi: 'College complete hone par "finished college" boliye.', en: 'Say "finished college" or "graduated".' },
+        { re: /\bdo one thing\b/i, wrong: 'do one thing', right: 'let’s try this', rep: () => "let's try this", mr: '"do one thing" ऐवजी "let\'s try this" अधिक नैसर्गिक वाटते.', hi: '"do one thing" ki jagah "let\'s try this" zyada natural hai.', en: 'Try "let\'s do this" for smoother office English.' }
+      ];
+
+      patterns.forEach((p) => {
+        const m = fixed.match(p.re);
+        if (m) {
+          fixed = fixed.replace(p.re, p.rep(m));
+          mistakes.push({
+            wrong: p.wrong,
+            right: p.right,
+            reason: explain === 'marathi' ? p.mr : explain === 'hinglish' ? p.hi : p.en
+          });
+        }
+      });
+
+      fixed = fixed.replace(/\b(um|uh|umm|aaa|ah|actually|basically)\b,?\s*/gi, '').replace(/\s{2,}/g, ' ').trim();
+      if (fixed) {
+        fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1);
+        if (!/[.!?]$/.test(fixed)) fixed += '.';
+      }
+
+      const hardToEasy = HARD_TO_EASY.filter((p) => new RegExp(`\\b${p.hard}\\b`, 'i').test(text));
+      if (!hardToEasy.length) {
+        hardToEasy.push({ hard: 'utilize', easy: 'use' }, { hard: 'commence', easy: 'start' });
+      }
+
+      const followUps = {
+        intro: `That's a great start, ${firstName}! What is one thing you really enjoy learning at D.Tech Point?`,
+        interview: `Nice answer, ${firstName}! Tell me, what was the hardest part of that work and how did you handle it?`,
+        office: `Good effort, ${firstName}! If the client asks "When will it be ready?", how would you answer politely?`,
+        viva: `Well spoken, ${firstName}! Could you give one simple real-life example of that topic?`,
+        daily: `I love hearing that, ${firstName}! What is one small goal you want to finish tomorrow?`
+      };
+
+      const fillers = countFillers(text);
+      const confidence = Math.max(58, Math.min(96, 86 - mistakes.length * 6 - fillers * 3));
+      const fluency = Math.max(56, Math.min(95, 84 - fillers * 5 + Math.min(10, text.split(/\s+/).length / 2)));
+
+      const praise = mistakes.length === 0
+        ? `Really well done, ${firstName}! Your message came across clearly.`
+        : `Nice try, ${firstName}! I understood your point clearly — let's just polish one or two small things.`;
+
+      return {
+        mentorReply: `${praise} ${followUps[state.mode]}`,
+        betterPolite: fixed || `Hello, I'm ${firstName}. I'm practicing simple English every day.`,
+        betterCasual: (fixed || '').replace(/I am /g, "I'm ").replace(/do not /g, "don't "),
+        evenSimpler: (fixed || '').split(',')[0].replace(/\s+and\s+/i, '. ').trim() + (fixed.endsWith('.') ? '' : '.'),
+        mistakes,
+        hardToEasy,
+        confidenceScore: Math.round(confidence),
+        fluencyScore: Math.round(fluency),
+        followUp: followUps[state.mode]
+      };
+    }
+
+    function recordMistakes(list) {
+      if (!list || !list.length) return;
+      list.forEach((m) => {
+        const existing = state.mistakes.find((x) => x.wrong.toLowerCase() === m.wrong.toLowerCase());
+        if (existing) {
+          existing.count += 1;
+          existing.reason = m.reason;
+        } else {
+          state.mistakes.unshift({ wrong: m.wrong, right: m.right, reason: m.reason, count: 1 });
+        }
+      });
+      if (state.mistakes.length > 40) state.mistakes.pop();
+      persist(KEYS.mistakes, state.mistakes);
+      updateMistakeBadges();
+    }
+
+    function updateMistakeBadges() {
+      const c = state.mistakes.length;
+      document.getElementById('nav-mistake-badge').textContent = c;
+      document.getElementById('nav-mistake-badge-m').textContent = c;
+    }
+
+    async function handleStudentTurn() {
+      unlockAudio();
+      const inputEl = document.getElementById('student-text-input');
+      const text = inputEl.value.trim();
+      if (text.length < 2) {
+        showToast('Please speak or type a short answer first.');
+        return;
+      }
+
+      if (state.isListening) stopVoiceCapture(false);
+      inputEl.value = '';
+      updateLiveStats();
+
+      // Add Student Bubble
+      state.chat.push({ role: 'student', text });
+      renderChatThread();
+      setStageVisualState('thinking');
+
+      let res;
+      try {
+        res = await analyzeWithGemini(text);
+      } catch (e) {
+        res = analyzeLocally(text);
+      }
+
+      const wpmVal = state.timerSec > 2 ? Math.round((text.split(/\s+/).length / (state.timerSec / 60))) : 112;
+      const entry = {
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }),
+        mode: MODES[state.mode].label,
+        confidence: res.confidenceScore,
+        fluency: res.fluencyScore,
+        wpm: Math.min(200, Math.max(60, wpmVal)),
+        improved: res.betterPolite
+      };
+      state.history.unshift(entry);
+      if (state.history.length > 30) state.history.pop();
+      persist(KEYS.history, state.history);
+
+      recordMistakes(res.mistakes);
+      state.lastAnalysis = res;
+      state.lastBetterSentence = res.betterPolite;
+
+      state.chat.push({
+        role: 'coach',
+        text: res.mentorReply,
+        analysis: res,
+        original: text,
+        toneView: 'polite',
+        showSimpler: false
+      });
+
+      renderChatThread();
+      renderProgress();
+      renderScoreCard();
+      speakCoach(res.mentorReply);
+    }
+
+    function renderChatThread() {
+      const box = document.getElementById('chat-thread');
+      box.innerHTML = state.chat.map((msg, idx) => {
+        if (msg.role === 'student') {
+          return `
+            <div class="flex justify-end fade-up">
+              <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-navy text-white px-4 py-2.5 text-xs sm:text-sm font-medium leading-relaxed shadow-sm">
+                ${msg.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+              </div>
+            </div>
+          `;
+        }
+
+        const a = msg.analysis;
+        const activeSentence = a ? (msg.toneView === 'casual' ? a.betterCasual : a.betterPolite) : '';
+        return `
+          <div class="flex flex-col items-start gap-2 fade-up">
+            <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-ice border border-ice-border px-4 py-3 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-skycyan">${COACHES[state.coachId].name}</span>
+                <button data-hear-msg="${idx}" class="hear-msg-btn rounded-lg bg-white border border-skycyan/40 hover:bg-sky-50 px-2 py-0.5 text-[10px] font-extrabold text-navy-mid transition">
+                  &#9654; Hear
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-navy leading-relaxed">${msg.text}</p>
+            </div>
+
+            ${a ? `
+              <details open class="w-full max-w-[96%] rounded-2xl border border-skycyan/35 bg-white shadow-sm overflow-hidden">
+                <summary class="cursor-pointer list-none px-4 py-2.5 bg-skycyan-soft/60 flex items-center justify-between text-[11px] font-extrabold text-navy-mid">
+                  <span>Simple English Feedback • Confidence ${a.confidenceScore}/100</span>
+                  <span class="text-skycyan">Toggle</span>
+                </summary>
+                <div class="p-3.5 space-y-3 text-xs">
+                  <!-- What you said vs Better -->
+                  <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-extrabold text-navy-mid">Simple Confident Version:</span>
+                      <div class="inline-flex rounded-lg bg-ice p-0.5 border border-ice-border">
+                        <button data-tone-idx="${idx}" data-tone-val="polite" class="tone-btn px-2 py-0.5 rounded-md text-[10px] font-bold ${msg.toneView === 'polite' ? 'bg-navy text-white' : 'text-slate-500'}">Polite</button>
+                        <button data-tone-idx="${idx}" data-tone-val="casual" class="tone-btn px-2 py-0.5 rounded-md text-[10px] font-bold ${msg.toneView === 'casual' ? 'bg-navy text-white' : 'text-slate-500'}">Casual</button>
+                      </div>
+                    </div>
+                    <p class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-sm font-bold text-emerald-950">${activeSentence}</p>
+                    <div class="flex flex-wrap gap-2">
+                      <button data-hear-better="${idx}" class="hear-better-btn rounded-lg bg-navy hover:bg-navy-mid text-white px-2.5 py-1 text-[10px] font-bold transition">&#9654; Hear Better Version</button>
+                      <button data-simpler-idx="${idx}" class="simpler-btn rounded-lg bg-ice hover:bg-sky-100 border border-skycyan/35 text-navy-mid px-2.5 py-1 text-[10px] font-bold transition">Make It Even Simpler</button>
+                    </div>
+                    ${msg.showSimpler ? `<p class="rounded-xl bg-ice border border-ice-border px-3 py-2 text-xs font-bold text-navy">Simpler: "${a.evenSimpler}"</p>` : ''}
+                  </div>
+
+                  <!-- Mistakes -->
+                  ${a.mistakes && a.mistakes.length ? `
+                    <div class="space-y-1.5">
+                      <p class="font-extrabold text-slate-500 uppercase text-[10px]">Gentle Corrections:</p>
+                      ${a.mistakes.map((m) => `
+                        <div class="rounded-xl bg-ice/70 border border-ice-border p-2.5 space-y-1">
+                          <div class="flex flex-wrap items-center gap-1.5 font-bold">
+                            <span class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-rose-700 line-through">${m.wrong}</span>
+                            <span>→</span>
+                            <span class="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-emerald-700">${m.right}</span>
+                          </div>
+                          <p class="text-[11px] text-slate-600">${m.reason}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : `<p class="text-[11px] font-bold text-emerald-700">No major grammar slips in this turn!</p>`}
+
+                  <!-- Hard Word -> Easy Word -->
+                  <div class="space-y-1">
+                    <p class="font-extrabold text-slate-500 uppercase text-[10px]">Hard Word → Easy Word:</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(a.hardToEasy || []).map((w) => `<span class="rounded-lg bg-ice border border-ice-border px-2 py-0.5 text-[11px] font-bold text-navy"><span class="line-through text-slate-400 mr-1">${w.hard}</span>→ ${w.easy}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              </details>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Wire bubble buttons
+      box.querySelectorAll('.hear-msg-btn').forEach((b) => {
+        b.addEventListener('click', () => speakCoach(state.chat[b.dataset.hearMsg].text));
+      });
+      box.querySelectorAll('.hear-better-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const m = state.chat[b.dataset.hearBetter];
+          speakCoach(m.toneView === 'casual' ? m.analysis.betterCasual : m.analysis.betterPolite);
+        });
+      });
+      box.querySelectorAll('.tone-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.chat[b.dataset.toneIdx].toneView = b.dataset.toneVal;
+          renderChatThread();
+        });
+      });
+      box.querySelectorAll('.simpler-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const m = state.chat[b.dataset.simplerIdx];
+          m.showSimpler = true;
+          renderChatThread();
+          speakCoach(m.analysis.evenSimpler);
+        });
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /**********************************************************************
+     * 7. MISTAKES NOTEBOOK, PROGRESS SVG & 1080×1350 PNG SCORE CARD
+     **********************************************************************/
+    function renderMistakesNotebook() {
+      const box = document.getElementById('mistakes-notebook-list');
+      if (!state.mistakes.length) {
+        box.innerHTML = `<div class="col-span-full glass-panel rounded-3xl p-8 text-center text-sm font-semibold text-slate-500">No mistakes saved yet! Practice in Live Studio and your recurring slip-ups will appear here automatically.</div>`;
+        return;
+      }
+      box.innerHTML = state.mistakes.map((m) => `
+        <div class="glass-panel rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-extrabold text-rose-700">Seen ${m.count}x</span>
+              <button data-practice-fix="${m.right}" class="practice-fix-btn text-[11px] font-extrabold text-skycyan hover:underline">Practice Again</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+              <span class="line-through text-rose-700">${m.wrong}</span>
+              <span class="text-slate-400">→</span>
+              <span class="text-emerald-700">${m.right}</span>
+            </div>
+            <p class="text-xs text-slate-600">${m.reason}</p>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.practice-fix-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('student-text-input').value = b.dataset.practiceFix;
+          switchView('studio');
+          showToast('Inserted fix — try speaking it aloud!');
+        });
+      });
+    }
+
+    function renderProgress() {
+      const h = state.history;
+      document.getElementById('kpi-sessions').textContent = h.length;
+      const avgC = h.length ? Math.round(h.reduce((a, b) => a + b.confidence, 0) / h.length) : 0;
+      document.getElementById('kpi-confidence').textContent = `${avgC}%`;
+      document.getElementById('kpi-streak').textContent = `${Math.min(30, Math.max(1, h.length))} Day${h.length > 1 ? 's' : ''}`;
+      const avgW = h.length ? Math.round(h.reduce((a, b) => a + (b.wpm || 110), 0) / h.length) : 0;
+      document.getElementById('kpi-pace').textContent = avgW ? `${avgW} WPM` : '— WPM';
+
+      const slot = document.getElementById('progress-svg-container');
+      const rec = [...h].slice(0, 10).reverse();
+      if (rec.length < 2) {
+        slot.innerHTML = `<div class="w-full h-full rounded-2xl bg-ice border border-dashed border-ice-border flex items-center justify-center text-xs font-semibold text-slate-500">Complete 2 turns to unlock your trend chart.</div>`;
+      } else {
+        const W = 720, H = 220, px = 42, py = 24;
+        const sx = (W - px * 2) / (rec.length - 1);
+        const yOf = (v) => H - py - (v / 100) * (H - py * 2);
+        const cPts = rec.map((x, i) => [px + i * sx, yOf(x.confidence)]);
+        const fPts = rec.map((x, i) => [px + i * sx, yOf(x.fluency)]);
+        const cLine = cPts.map((p) => p.join(',')).join(' ');
+        const fLine = fPts.map((p) => p.join(',')).join(' ');
+        const area = `${px},${H - py} ${cLine} ${px + (rec.length - 1) * sx},${H - py}`;
+        slot.innerHTML = `
+          <svg class="w-full h-full" viewBox="0 0 ${W} ${H}">
+            <defs><linearGradient id="pgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#28B8F0" stop-opacity="0.30"/><stop offset="100%" stop-color="#28B8F0" stop-opacity="0.02"/></linearGradient></defs>
+            ${[25, 50, 75, 100].map((v) => `<line x1="${px}" y1="${yOf(v)}" x2="${W - px}" y2="${yOf(v)}" stroke="#D9ECFA" stroke-dasharray="4 4"/><text x="${px - 8}" y="${yOf(v) + 4}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`).join('')}
+            <polygon points="${area}" fill="url(#pgArea)" />
+            <polyline points="${fLine}" fill="none" stroke="#28B8F0" stroke-width="3" stroke-linecap="round" />
+            <polyline points="${cLine}" fill="none" stroke="#0A2540" stroke-width="3" stroke-linecap="round" />
+            ${cPts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#0A2540" stroke="#FFF" stroke-width="2"/>`).join('')}
+          </svg>
+        `;
+      }
+
+      document.getElementById('progress-history-list').innerHTML = h.length
+        ? h.slice(0, 10).map((item) => `
+          <div class="rounded-2xl bg-ice border border-ice-border p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase text-skycyan">${item.date} • ${item.mode}</p>
+              <p class="text-xs sm:text-sm font-bold text-navy truncate">"${item.improved}"</p>
+            </div>
+            <span class="shrink-0 rounded-xl bg-white border border-ice-border px-3 py-1 text-xs font-extrabold text-navy">${item.confidence}%</span>
+          </div>
+        `).join('')
+        : `<p class="text-xs font-medium text-slate-500">No history saved yet.</p>`;
+    }
+
+    function renderScoreCard() {
+      const canvas = document.getElementById('scorecard-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1350;
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#EDF6FD'); bg.addColorStop(0.5, '#FFFFFF'); bg.addColorStop(1, '#EDF6FD');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      const barG = ctx.createLinearGradient(0, 0, W, 0);
+      barG.addColorStop(0, '#28B8F0'); barG.addColorStop(1, '#0A2540');
+      ctx.fillStyle = barG; ctx.fillRect(0, 0, W, 24);
+
+      // TP Emblem Circle
+      ctx.beginPath(); ctx.arc(140, 128, 54, 0, Math.PI * 2);
+      ctx.strokeStyle = '#0099DB'; ctx.lineWidth = 14; ctx.stroke();
+      ctx.fillStyle = '#0A2540'; ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TP', 140, 130);
+
+      ctx.textAlign = 'left'; ctx.fillStyle = '#0A2540';
+      ctx.font = '800 54px "Plus Jakarta Sans", sans-serif'; ctx.fillText('TECH POINT', 224, 118);
+      ctx.fillStyle = '#0099DB'; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('IT / ERP TRAINING  •  D.TECH AI COACH', 224, 158);
+
+      ctx.strokeStyle = '#D9ECFA'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(80, 224); ctx.lineTo(W - 80, 224); ctx.stroke();
+
+      const sName = state.student?.name || 'D.Tech Student';
+      const sBatch = state.student?.batch || 'Batch 2026-A';
+      const score = state.lastAnalysis?.confidenceScore || (state.history[0]?.confidence || 84);
+      const streak = Math.min(30, Math.max(1, state.history.length));
+      const improved = state.lastAnalysis?.betterPolite || "I'm practicing simple, confident English every day.";
+
+      ctx.fillStyle = '#0A2540'; ctx.font = '800 52px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(sName, 80, 314);
+      ctx.fillStyle = '#64748b'; ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${sBatch}  •  Streak: ${streak} Day${streak > 1 ? 's' : ''}`, 80, 366);
+
+      // Score Ring
+      const cx = W / 2, cy = 580, r = 135;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = '#EDF6FD'; ctx.lineWidth = 28; ctx.stroke();
+
+      const rGrad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+      rGrad.addColorStop(0, '#28B8F0'); rGrad.addColorStop(1, '#0A2540');
+      ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (score / 100));
+      ctx.strokeStyle = rGrad; ctx.lineWidth = 28; ctx.lineCap = 'round'; ctx.stroke();
+
+      ctx.fillStyle = '#0A2540'; ctx.textAlign = 'center';
+      ctx.font = '800 96px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${score}`, cx, cy + 12);
+      ctx.fillStyle = '#0099DB'; ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('CONFIDENCE SCORE', cx, cy + 68);
+
+      // Top Improvement Card
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#EDF6FD'; ctx.fillRect(80, 820, W - 160, 220);
+      ctx.strokeStyle = '#28B8F0'; ctx.lineWidth = 3; ctx.strokeRect(80, 820, W - 160, 220);
+      ctx.fillStyle = '#0099DB'; ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('TOP IMPROVED SENTENCE', 118, 874);
+      ctx.fillStyle = '#0A2540'; ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+      const line = improved.length > 52 ? improved.slice(0, 52) + '...' : improved;
+      ctx.fillText(`"${line}"`, 118, 946);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Sessions Completed: ${state.history.length}  •  Coach: ${COACHES[state.coachId].name}`, W / 2, 1140);
+
+      // Exact Branding Credit
+      ctx.fillStyle = '#0A2540'; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali', W / 2, 1265);
+      ctx.fillStyle = '#64748b'; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('TECH POINT  •  IT / ERP TRAINING', W / 2, 1304);
+    }
+
+    /**********************************************************************
+     * 8. VIEW NAVIGATION & EVENT WIRING
+     **********************************************************************/
+    function switchView(name) {
+      ['welcome', 'studio', 'mistakes', 'progress', 'scorecard'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== name);
+      });
+      document.getElementById('app-header').classList.toggle('hidden', name === 'welcome');
+      document.querySelectorAll('.nav-tab').forEach((b) => {
+        const on = b.dataset.nav === name;
+        b.className = `nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${on ? 'bg-navy text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+      });
+      document.querySelectorAll('.nav-tab-m').forEach((b) => {
+        const on = b.dataset.nav === name;
+        b.className = `nav-tab-m flex-1 py-1.5 rounded-xl text-[11px] font-bold transition ${on ? 'bg-ice text-skycyan' : 'text-slate-500'}`;
+      });
+      if (name === 'mistakes') renderMistakesNotebook();
+      if (name === 'progress') renderProgress();
+      if (name === 'scorecard') renderScoreCard();
+    }
+
+    function updateCoachUI() {
+      const c = COACHES[state.coachId];
+      document.getElementById('welcome-avatar-initial').textContent = c.initial;
+      document.getElementById('welcome-placeholder-name').textContent = c.name;
+      document.getElementById('welcome-card-coach-name').textContent = c.name;
+      document.getElementById('studio-avatar-initial').textContent = c.initial;
+      document.getElementById('studio-placeholder-name').textContent = c.name;
+      document.getElementById('studio-coach-title').textContent = c.name;
+      document.getElementById('studio-coach-sub').textContent = c.role;
+      document.querySelectorAll('.coach-switch-btn').forEach((b) => {
+        const on = b.dataset.coach === state.coachId;
+        b.className = `coach-switch-btn px-3 py-1 rounded-lg text-[11px] font-bold transition ${on ? 'bg-navy text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+      });
+      applyCoachPhotos();
+    }
+
+    function updateModeUI() {
+      const m = MODES[state.mode];
+      document.getElementById('current-mode-tag').textContent = m.label;
+      document.querySelectorAll('.mode-pill').forEach((b) => {
+        const on = b.dataset.mode === state.mode;
+        b.className = `mode-pill shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition ${on ? 'bg-navy text-white border-navy' : 'bg-white text-slate-600 border-ice-border hover:bg-ice'}`;
+      });
+      const row = document.getElementById('starter-hints-row');
+      row.innerHTML = m.starters.map((s) => `<button data-starter="${s}" class="starter-btn rounded-xl bg-ice hover:bg-sky-100 border border-skycyan/30 px-2.5 py-1 text-[11px] font-semibold text-navy-mid transition">"${s}"</button>`).join('');
+      row.querySelectorAll('.starter-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const inp = document.getElementById('student-text-input');
+          inp.value = b.dataset.starter + ' ';
+          inp.focus();
+          updateLiveStats();
+        });
+      });
+    }
+
+    function seedModeGreeting() {
+      const name = (state.student?.name || 'friend').split(' ')[0];
+      const greeting = state.chat.length === 0
+        ? COACHES[state.coachId].greeting(name)
+        : MODES[state.mode].opener;
+      state.chat = [{ role: 'coach', text: greeting }];
+      renderChatThread();
+    }
+
+    function updateSpeedUI() {
+      document.querySelectorAll('.speed-pill').forEach((b) => {
+        const on = Math.abs(parseFloat(b.dataset.speed) - state.speechRate) < 0.01;
+        b.className = `speed-pill px-2 py-1 rounded-lg text-[10px] font-bold transition ${on ? 'bg-navy text-white' : 'text-slate-600 hover:bg-white'}`;
+      });
+    }
+
+    function openStudio() {
+      unlockAudio();
+      document.getElementById('studio-student-chip').textContent = state.student.name;
+      document.getElementById('select-explain-lang').value = state.explainLang;
+      updateCoachUI();
+      updateModeUI();
+      seedModeGreeting();
+      switchView('studio');
+    }
+
+    function init() {
+      loadPersisted();
+      document.getElementById('header-logo-slot').innerHTML = getTechPointEmblemSVG('w-full h-full');
+      document.getElementById('welcome-logo-slot').innerHTML = getTechPointWordmarkHTML();
+
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      loadAllSavedPhotos();
+      updateCoachUI();
+      updateModeUI();
+      updateSpeedUI();
+      updateMistakeBadges();
+      renderProgress();
+      renderScoreCard();
+
+      // Prefill saved student
+      if (state.student) {
+        document.getElementById('entry-name').value = state.student.name || '';
+        document.getElementById('entry-batch').value = state.student.batch || 'Batch 2026-A';
+      }
+
+      // Populate settings fields
+      document.getElementById('set-proxy-url').value = state.settings.proxyUrl || '';
+      document.getElementById('set-api-key').value = state.settings.apiKey || '';
+      document.getElementById('set-video-webhook').value = state.settings.videoWebhook || '';
+
+      // Welcome actions
+      document.getElementById('btn-start-session').addEventListener('click', () => {
+        const name = document.getElementById('entry-name').value.trim();
+        if (!name) { showToast('Please enter your name first.'); return; }
+        state.student = { name, batch: document.getElementById('entry-batch').value.trim() || 'Batch 2026-A' };
+        state.coachId = document.getElementById('entry-coach').value;
+        state.explainLang = document.getElementById('entry-explain').value;
+        persist(KEYS.student, state.student);
+        openStudio();
+      });
+
+      document.getElementById('btn-try-demo').addEventListener('click', () => {
+        state.student = { name: 'Demo Student', batch: 'Batch 2026-A' };
+        state.coachId = document.getElementById('entry-coach').value;
+        state.explainLang = document.getElementById('entry-explain').value;
+        openStudio();
+      });
+
+      document.getElementById('welcome-hear-btn').addEventListener('click', () => {
+        speakCoach(COACHES[state.coachId].greeting('friend'));
+      });
+
+      // Nav tabs
+      document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.nav)));
+
+      // Coach switcher
+      document.querySelectorAll('.coach-switch-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.coachId = b.dataset.coach;
+          updateCoachUI();
+          renderScoreCard();
+          showToast(`Switched to ${COACHES[state.coachId].name}`);
+        });
+      });
+
+      // Mode pills
+      document.querySelectorAll('.mode-pill').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.mode = b.dataset.mode;
+          updateModeUI();
+          state.chat.push({ role: 'coach', text: MODES[state.mode].opener });
+          renderChatThread();
+          speakCoach(MODES[state.mode].opener);
+        });
+      });
+
+      document.getElementById('btn-new-topic').addEventListener('click', () => {
+        state.chat.push({ role: 'coach', text: MODES[state.mode].opener });
+        renderChatThread();
+        speakCoach(MODES[state.mode].opener);
+      });
+
+      // Language & Speed
+      document.getElementById('select-spoken-lang').addEventListener('change', (e) => { state.spokenLang = e.target.value; });
+      document.getElementById('select-explain-lang').addEventListener('change', (e) => { state.explainLang = e.target.value; });
+      document.querySelectorAll('.speed-pill').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.speechRate = parseFloat(b.dataset.speed);
+          updateSpeedUI();
+          showToast(`Voice speed: ${state.speechRate}x`);
+        });
+      });
+
+      // Sound / Mute / Test
+      const toggleMute = () => {
+        state.muted = !state.muted;
+        document.getElementById('hdr-sound-label').textContent = state.muted ? 'Sound: OFF' : 'Sound: ON';
+        if (state.muted) { stopCoachAudio(); setAudioBadge('Audio Muted', 'muted'); }
+        else setAudioBadge('Voice Ready', 'ready');
+      };
+      document.getElementById('hdr-sound-btn').addEventListener('click', toggleMute);
+
+      const testVoice = async () => {
+        state.muted = false;
+        document.getElementById('hdr-sound-label').textContent = 'Sound: ON';
+        await playChime();
+        speakCoach(`Hi! I'm ${COACHES[state.coachId].name}. Your voice output is working clearly.`);
+      };
+      document.getElementById('hdr-test-voice-btn').addEventListener('click', testVoice);
+      document.getElementById('studio-test-voice-btn').addEventListener('click', testVoice);
+      document.getElementById('stage-stop-btn').addEventListener('click', stopCoachAudio);
+
+      // Voice Orb
+      document.getElementById('btn-speak-orb').addEventListener('click', () => {
+        if (state.isListening) stopVoiceCapture(true);
+        else startVoiceAndAudioCapture();
+      });
+      document.getElementById('btn-replay-last-coach').addEventListener('click', () => {
+        if (state.lastBetterSentence) speakCoach(state.lastBetterSentence);
+      });
+
+      // Text input & Samples
+      document.getElementById('student-text-input').addEventListener('input', updateLiveStats);
+      document.getElementById('btn-clear-text').addEventListener('click', () => {
+        document.getElementById('student-text-input').value = '';
+        updateLiveStats();
+      });
+      document.querySelectorAll('.sample-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('student-text-input').value = SAMPLES[b.dataset.sample];
+          updateLiveStats();
+          handleStudentTurn();
+        });
+      });
+      document.getElementById('btn-send-answer').addEventListener('click', handleStudentTurn);
+
+      // Word Rescue ("Adaklas Tar?")
+      let lastRescueEx = '';
+      document.getElementById('btn-rescue-find').addEventListener('click', () => {
+        const q = document.getElementById('rescue-input').value.trim().toLowerCase();
+        if (!q) return;
+        const found = RESCUE_DICT.find((r) => q.includes(r.key) || r.en.includes(q));
+        const resBox = document.getElementById('rescue-result');
+        const resTxt = document.getElementById('rescue-result-text');
+        if (found) {
+          lastRescueEx = found.ex;
+          resTxt.innerHTML = `<strong>${found.key}</strong> → <strong class="text-skycyan">${found.en}</strong> — "${found.ex}"`;
+        } else {
+          lastRescueEx = `I want to talk about ${q} in simple words.`;
+          resTxt.innerHTML = `Try saying it simply: "${lastRescueEx}"`;
+        }
+        resBox.classList.remove('hidden');
+      });
+      document.getElementById('btn-use-rescue').addEventListener('click', () => {
+        if (lastRescueEx) {
+          document.getElementById('student-text-input').value = lastRescueEx;
+          updateLiveStats();
+        }
+      });
+
+      // Mistakes Clear
+      document.getElementById('btn-clear-mistakes').addEventListener('click', () => {
+        state.mistakes = [];
+        persist(KEYS.mistakes, []);
+        updateMistakeBadges();
+        renderMistakesNotebook();
+        showToast('Mistakes notebook cleared.');
+      });
+
+      // Score Card Download
+      document.getElementById('btn-download-scorecard').addEventListener('click', () => {
+        renderScoreCard();
+        const a = document.createElement('a');
+        a.download = `DTech-AI-Coach-${(state.student?.name || 'Student').replace(/\s+/g, '-')}.png`;
+        a.href = document.getElementById('scorecard-canvas').toDataURL('image/png');
+        a.click();
+        showToast('Score Card downloaded!');
+      });
+
+      // Modals (Photos & Settings)
+      const openModal = (id) => document.getElementById(id).classList.remove('hidden');
+      const closeModal = (id) => document.getElementById(id).classList.add('hidden');
+      document.getElementById('hdr-photos-btn').addEventListener('click', () => openModal('modal-photos'));
+      document.getElementById('studio-add-photo-btn').addEventListener('click', () => openModal('modal-photos'));
+      document.getElementById('welcome-setup-photos-btn').addEventListener('click', () => openModal('modal-photos'));
+      document.querySelectorAll('[data-open-photos]').forEach((b) => b.addEventListener('click', () => openModal('modal-photos')));
+      document.getElementById('hdr-settings-btn').addEventListener('click', () => openModal('modal-settings'));
+      document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+
+      document.querySelectorAll('.photo-upload-input').forEach((inp) => {
+        inp.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          await savePhotoBlob(inp.dataset.photoSlot, file);
+          showToast('Real coach photo saved locally!');
+        });
+      });
+      document.getElementById('btn-reset-photos').addEventListener('click', resetAllPhotos);
+
+      // Settings save
+      const updateEngineBtns = () => {
+        document.querySelectorAll('.engine-set-btn').forEach((b) => {
+          const on = b.dataset.engineSet === state.settings.voiceEngine;
+          b.className = `engine-set-btn rounded-xl border p-2.5 text-xs font-bold transition ${on ? 'bg-navy text-white border-navy' : 'bg-ice text-slate-600 border-ice-border'}`;
+        });
+      };
+      updateEngineBtns();
+      document.querySelectorAll('.engine-set-btn').forEach((b) => {
+        b.addEventListener('click', () => { state.settings.voiceEngine = b.dataset.engineSet; updateEngineBtns(); });
+      });
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        state.settings.selectedVoiceURI = document.getElementById('set-device-voice').value;
+        state.settings.proxyUrl = document.getElementById('set-proxy-url').value.trim();
+        state.settings.apiKey = document.getElementById('set-api-key').value.trim();
+        state.settings.videoWebhook = document.getElementById('set-video-webhook').value.trim();
+        persist(KEYS.settings, state.settings);
+        closeModal('modal-settings');
+        showToast('Settings saved!');
+      });
+
+      document.getElementById('btn-change-student').addEventListener('click', () => {
+        stopCoachAudio();
+        closeModal('modal-settings');
+        switchView('welcome');
+      });
+
+      switchView('welcome');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
